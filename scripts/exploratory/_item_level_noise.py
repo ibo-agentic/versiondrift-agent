@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 import csv
-from collections import Counter, defaultdict
+from collections import Counter
 
 from ._common import rd, static
 
@@ -29,6 +29,34 @@ def _churn(a, b, basis):
     r2w = sum(1 for k in keys if _right(a[k], basis) and not _right(b[k], basis))
     w2r = sum(1 for k in keys if _right(b[k], basis) and not _right(a[k], basis))
     return len(keys), r2w, w2r
+
+
+def _churn_trials(a, b, trials, need):
+    """Churn on a subset of trials: right = passed in at least ``need`` of ``trials``. Returns (questions, r2w, w2r)."""
+    keys = sorted(set(a) & set(b))
+    ok = lambda tr: sum(tr[t][0] for t in trials) >= need
+    r2w = sum(1 for k in keys if ok(a[k]) and not ok(b[k]))
+    w2r = sum(1 for k in keys if ok(b[k]) and not ok(a[k]))
+    return len(keys), r2w, w2r
+
+
+SENS_BASES = (("10 trials (6+ of 10)", tuple(range(10)), 6), ("trials 1-9 (5+ of 9)", tuple(range(1, 10)), 5))
+
+
+def churn_sensitivity(cfg, load, pairs):
+    """{(proto, basis): [(upgrade, upgrade_churn, expected, excess)]}: upgrade churn and same-model churn on the same trial subset."""
+    res = {}
+    for proto in ("D", "R"):
+        for basis, trials, need in SENS_BASES:
+            rows = []
+            for name, old, new in pairs:
+                up = sum(sum(_churn_trials(load(proto, old, s), load(proto, new, s), trials, need)[1:]) for s in cfg.suites)
+                so = sum(sum(_churn_trials(load(proto, old, s), load(proto + "_AA2", old, s), trials, need)[1:]) for s in cfg.suites)
+                sn = sum(sum(_churn_trials(load(proto, new, s), load(proto + "_AA2", new, s), trials, need)[1:]) for s in cfg.suites)
+                exp = (so + sn) / 2
+                rows.append((name, up, exp, up - exp))
+            res[(proto, basis)] = rows
+    return res
 
 
 def section(out, cfg, load, pairs, summary, reasons_cond, REASONS):
@@ -99,6 +127,32 @@ def section(out, cfg, load, pairs, summary, reasons_cond, REASONS):
             cells.append(f"{r2w} / {w2r} ({r2w + w2r}, {100 * (r2w + w2r) / 600:.1f}%)")
         md.append(f"| {model} | {cells[0]} | {cells[1]} |")
     md.append("")
+    # sensitivity: drop the shared greedy trial (trial 0) from every arm
+    sens = churn_sensitivity(cfg, load, pairs)
+    md.append("#### Sensitivity: without the shared greedy trial (trials 1-9 only)\n")
+    md.append("The main and A/A arms share trial 0 (greedy, identical in both arms), so their 10-trial majorities are not independent and the "
+              "expected same-model churn above may be too low. Here trial 0 is dropped from every arm: right = passed in 5 or more of trials 1-9; "
+              "same-model churn = main vs A/A arm and upgrade churn = old vs new model, both on trials 1-9; expected = mean of the two models' "
+              "same-model churn; excess = upgrade churn minus expected; 600 questions per upgrade. Each cell: churn / expected / excess. "
+              "(The 9-trial rule has no ties, while the 10-trial rule counts 5/10 as wrong, so the two bases differ slightly in definition too.)\n")
+    md.append("| Upgrade | D: 10 trials | D: trials 1-9 | R: 10 trials | R: trials 1-9 |\n|---|---|---|---|---|")
+    order = [("D", SENS_BASES[0][0]), ("D", SENS_BASES[1][0]), ("R", SENS_BASES[0][0]), ("R", SENS_BASES[1][0])]
+    for i, (name, _, _) in enumerate(pairs):
+        md.append(f"| {name} | " + " | ".join(f"{sens[k][i][1]} / {sens[k][i][2]:.1f} / {sens[k][i][3]:+.1f}" for k in order) + " |")
+    for lab, flt in (("**All 10**", lambda n: True), ("**Without qwen25->qwen3**", lambda n: n != SEP)):
+        cells = []
+        for k in order:
+            sel = [r for r in sens[k] if flt(r[0])]
+            u, e = sum(r[1] for r in sel), sum(r[2] for r in sel)
+            cells.append(f"{u} / {e:.1f} / {u - e:+.1f}")
+        md.append(f"| {lab} | " + " | ".join(cells) + " |")
+    md.append("")
+    for (proto, basis), rws in sens.items():
+        if basis == SENS_BASES[1][0]:
+            for name, u, e, x in rws:
+                up_rows.append({"kind": "upgrade_trials_1_9", "protocol": proto, "model_or_upgrade": name, "suite": "all three", "basis": basis,
+                                "questions": 600, "right_to_wrong_or_got_worse": "", "wrong_to_right_or_got_better": "", "churn": u,
+                                "expected_same_model_churn": f"{e:.1f}", "excess_churn": f"{x:+.1f}"})
     with open(out / "EXPLORATORY_item_level_flips_noise.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(noise_rows[0]))
         w.writeheader()
