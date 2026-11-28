@@ -59,7 +59,7 @@ def test_a_scratch_folder_is_accepted_and_created(tmp_path):
 
 def test_static_paragraphs_exist():
     for name in ("item_level_flips_tail", "wrong_calls_where_errors", "wrong_calls_more_summary", "threshold_correction", "s3_w3_moves_note", "s3_w3_caveats",
-                 "item_level_noise_summary", "wrong_calls_coverage_summary"):
+                 "item_level_noise_summary", "wrong_calls_coverage_summary", "wrong_calls_w3_reference_summary"):
         assert len(_common.static(name)) > 100
 
 
@@ -132,3 +132,22 @@ def test_run_all_smoke_with_fake_analyses(tmp_path, monkeypatch, capsys):
 def test_run_all_refuses_a_protected_output_folder():
     with pytest.raises(SystemExit):
         run_all.main(["--out", str(REPO / "results_v3" / "regen")])
+
+
+def test_churn_on_trials_1_to_9_ignores_trial_0():
+    from scripts.exploratory._item_level_noise import _churn_trials
+    # the two arms differ only on trial 0: no churn on trials 1-9; 5 of 9 counts as right
+    a = {"q": {t: (t == 0 or t <= 5, None) for t in range(10)}}
+    b = {"q": {t: (t != 0 and t <= 5, None) for t in range(10)}}
+    assert _churn_trials(a, b, range(1, 10), 5) == (1, 0, 0)
+    assert _churn_trials(a, b, range(10), 6) == (1, 1, 0)
+
+
+def test_w3_reference_task_sets_and_signature_mix():
+    from scripts.exploratory._common import REPO_ROOT
+    from scripts.exploratory.wrong_calls_w3_reference import signature_mix, task_ids
+    original = task_ids(REPO_ROOT / "data" / "bfcl_tasks.jsonl")
+    added = task_ids(REPO_ROOT / "data" / "phase2" / "w3_added_bfcl_simple.jsonl")
+    assert len(original) == 100 and len(added) == 91 and not (original & added)
+    orig, add, sigs, tv = signature_mix()
+    assert sum(orig.values()) == 100 and sum(add.values()) == 91 and 0 <= tv <= 1

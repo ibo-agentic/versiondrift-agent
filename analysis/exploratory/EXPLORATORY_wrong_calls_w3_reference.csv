@@ -1,0 +1,33 @@
+protocol,decisions,version,reference_decisions,calls,definite_calls,wrong,serious,coverage,wrong_all,wrong_definite,ci95_wrong_all,ci95_wrong_definite,ci95_coverage
+D,all 10 decisions,"1 trial, forced",8,80,80,27,0,1.0000,0.3375,0.3375,0.057 to 0.633,0.057 to 0.633,1.000 to 1.000
+D,all 10 decisions,"1 trial, inconclusive allowed",8,80,42,5,0,0.5250,0.0625,0.1190,0.000 to 0.171,0.000 to 0.429,0.260 to 0.789
+D,all 10 decisions,"3 trials, forced",8,24,24,8,0,1.0000,0.3333,0.3333,0.000 to 0.667,0.000 to 0.667,1.000 to 1.000
+D,all 10 decisions,"3 trials, inconclusive allowed",8,24,17,2,0,0.7083,0.0833,0.1176,0.000 to 0.267,0.000 to 0.353,0.381 to 1.000
+D,all 10 decisions,"5 trials, forced",8,16,16,4,0,1.0000,0.2500,0.2500,0.000 to 0.571,0.000 to 0.571,1.000 to 1.000
+D,all 10 decisions,"5 trials, inconclusive allowed",8,16,10,0,0,0.6250,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.312 to 0.900
+D,all 10 decisions,"10 trials, forced",8,8,8,2,0,1.0000,0.2500,0.2500,0.000 to 0.571,0.000 to 0.571,1.000 to 1.000
+D,all 10 decisions,"10 trials, inconclusive allowed",8,8,6,0,0,0.7500,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.429 to 1.000
+D,without qwen25->qwen3,"1 trial, forced",7,70,70,27,0,1.0000,0.3857,0.3857,0.083 to 0.700,0.083 to 0.700,1.000 to 1.000
+D,without qwen25->qwen3,"1 trial, inconclusive allowed",7,70,32,5,0,0.4571,0.0714,0.1562,0.000 to 0.200,0.000 to 0.593,0.200 to 0.740
+D,without qwen25->qwen3,"3 trials, forced",7,21,21,8,0,1.0000,0.3810,0.3810,0.000 to 0.733,0.000 to 0.733,1.000 to 1.000
+D,without qwen25->qwen3,"3 trials, inconclusive allowed",7,21,14,2,0,0.6667,0.0952,0.1429,0.000 to 0.286,0.000 to 0.429,0.333 to 1.000
+D,without qwen25->qwen3,"5 trials, forced",7,14,14,4,0,1.0000,0.2857,0.2857,0.000 to 0.667,0.000 to 0.667,1.000 to 1.000
+D,without qwen25->qwen3,"5 trials, inconclusive allowed",7,14,8,0,0,0.5714,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.250 to 0.875
+D,without qwen25->qwen3,"10 trials, forced",7,7,7,2,0,1.0000,0.2857,0.2857,0.000 to 0.667,0.000 to 0.667,1.000 to 1.000
+D,without qwen25->qwen3,"10 trials, inconclusive allowed",7,7,5,0,0,0.7143,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.333 to 1.000
+R,all 10 decisions,"1 trial, forced",7,70,70,22,1,1.0000,0.3143,0.3143,0.067 to 0.600,0.067 to 0.600,1.000 to 1.000
+R,all 10 decisions,"1 trial, inconclusive allowed",7,70,33,1,0,0.4714,0.0143,0.0303,0.000 to 0.044,0.000 to 0.150,0.257 to 0.711
+R,all 10 decisions,"3 trials, forced",7,21,21,6,0,1.0000,0.2857,0.2857,0.000 to 0.583,0.000 to 0.583,1.000 to 1.000
+R,all 10 decisions,"3 trials, inconclusive allowed",7,21,14,0,0,0.6667,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.381 to 0.917
+R,all 10 decisions,"5 trials, forced",7,14,14,2,0,1.0000,0.1429,0.1429,0.000 to 0.444,0.000 to 0.444,1.000 to 1.000
+R,all 10 decisions,"5 trials, inconclusive allowed",7,14,12,0,0,0.8571,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.556 to 1.000
+R,all 10 decisions,"10 trials, forced",7,7,7,1,0,1.0000,0.1429,0.1429,0.000 to 0.444,0.000 to 0.444,1.000 to 1.000
+R,all 10 decisions,"10 trials, inconclusive allowed",7,7,6,0,0,0.8571,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.556 to 1.000
+R,without qwen25->qwen3,"1 trial, forced",7,70,70,22,1,1.0000,0.3143,0.3143,0.067 to 0.600,0.067 to 0.600,1.000 to 1.000
+R,without qwen25->qwen3,"1 trial, inconclusive allowed",7,70,33,1,0,0.4714,0.0143,0.0303,0.000 to 0.044,0.000 to 0.150,0.260 to 0.713
+R,without qwen25->qwen3,"3 trials, forced",7,21,21,6,0,1.0000,0.2857,0.2857,0.000 to 0.584,0.000 to 0.584,1.000 to 1.000
+R,without qwen25->qwen3,"3 trials, inconclusive allowed",7,21,14,0,0,0.6667,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.381 to 0.917
+R,without qwen25->qwen3,"5 trials, forced",7,14,14,2,0,1.0000,0.1429,0.1429,0.000 to 0.444,0.000 to 0.444,1.000 to 1.000
+R,without qwen25->qwen3,"5 trials, inconclusive allowed",7,14,12,0,0,0.8571,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.556 to 1.000
+R,without qwen25->qwen3,"10 trials, forced",7,7,7,1,0,1.0000,0.1429,0.1429,0.000 to 0.444,0.000 to 0.444,1.000 to 1.000
+R,without qwen25->qwen3,"10 trials, inconclusive allowed",7,7,6,0,0,0.8571,0.0000,0.0000,0.000 to 0.000,0.000 to 0.000,0.556 to 1.000
