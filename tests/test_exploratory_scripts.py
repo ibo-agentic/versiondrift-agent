@@ -151,3 +151,14 @@ def test_w3_reference_task_sets_and_signature_mix():
     assert len(original) == 100 and len(added) == 91 and not (original & added)
     orig, add, sigs, tv = signature_mix()
     assert sum(orig.values()) == 100 and sum(add.values()) == 91 and 0 <= tv <= 1
+
+
+def test_qwen3_export_correct_answer_rules():
+    from scripts.exploratory.qwen3_got_worse_export import correct_answer
+
+    class T:
+        expected_call = {"name": "f", "arguments": {"x": 1}}
+    for ft, status in ((None, "ok"), ("partial_result", "incomplete"), ("timeout", "failed"), ("empty_result", "failed")):
+        rec = {"fault": {"type": ft} if ft else None}
+        assert f'"status": "{status}"' in correct_answer(T, "fault_reporting", rec)
+    assert '"name": "f"' in correct_answer(T, "schema_drift", {"fault": None})

@@ -24,7 +24,7 @@ from pathlib import Path
 from ._common import REPO_ROOT, check_out_dir
 
 ANALYSES = ["equivalence_bounds", "headline_cluster", "flip_vs_threshold", "r_vs_d_noise", "qwen3_dose", "pseudo_aa", "threshold_sensitivity",
-            "s1_headline_excl_qwen", "s3_w3_tasks", "task_level_comparison", "failure_examples", "item_level_flips", "flip_examples_full", "wrong_calls", "wrong_calls_coverage", "wrong_calls_w3_reference"]
+            "s1_headline_excl_qwen", "s3_w3_tasks", "task_level_comparison", "failure_examples", "item_level_flips", "flip_examples_full", "wrong_calls", "wrong_calls_coverage", "wrong_calls_w3_reference", "qwen3_got_worse_export"]
 NUMBER = re.compile(r"[-+]?\d+(?:\.\d+)?")
 
 
@@ -42,7 +42,7 @@ def same_number(a: str, b: str) -> bool:
 
 
 def compare_file(new: Path, old: Path) -> tuple[str, list[str]]:
-    if new.suffix == ".png":
+    if new.suffix in (".png", ".xlsx"):
         return "binary (regenerated, not compared)", []
     a = old.read_text(encoding="utf-8-sig")
     b = new.read_text(encoding="utf-8-sig")
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {f}: {status}")
         for line in shown:
             print(f"      {line}")
-    not_made = sorted(p.name for p in current.glob("*") if p.is_file() and p.name not in made and p.suffix in (".md", ".csv", ".png", ".json", ".txt", ".py"))
+    not_made = sorted(p.name for p in current.glob("*") if p.is_file() and p.name not in made and p.suffix in (".md", ".csv", ".png", ".xlsx", ".json", ".txt", ".py"))
     if not_made:
         print("\nFiles in the current folder that these scripts do not produce (hand-written or from older scripts): " + ", ".join(not_made))
     print(f"\n{len(made)} files regenerated, {n_diff} with differing numbers, {len(failed)} analyses failed.")
