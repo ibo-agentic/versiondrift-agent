@@ -1,0 +1,707 @@
+{
+ "qwen2-1.5b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "Qwen/Qwen2-1.5B-Instruct-GGUF",
+   "file": "qwen2-1_5b-instruct-q4_k_m.gguf",
+   "local_path": "models/qwen/qwen2-1_5b-instruct-q4_k_m.gguf",
+   "bytes": 986045824,
+   "sha256": "f521a15453fd7f820e8467f4a307c99e44f5ab9cc24273d2fe67cd7cb1288f05",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "qwen2-1.5b",
+    "thinking_setting": "default",
+    "load_seconds": 5.0,
+    "generation_seconds": 1.02,
+    "generated_tokens": 16,
+    "tokens_per_second": 15.6,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 252,
+    "gpu_peak_mib": 1787,
+    "gpu_peak_above_baseline_mib": 1535,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "qwen2.5-1.5b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+   "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+   "local_path": "models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+   "bytes": 1117320736,
+   "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "qwen2.5-1.5b",
+    "thinking_setting": "default",
+    "load_seconds": 1.0,
+    "generation_seconds": 0.27,
+    "generated_tokens": 16,
+    "tokens_per_second": 58.4,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 168,
+    "gpu_peak_mib": 1631,
+    "gpu_peak_above_baseline_mib": 1463,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "qwen3-1.7b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "unsloth/Qwen3-1.7B-GGUF",
+   "file": "Qwen3-1.7B-Q4_K_M.gguf",
+   "local_path": "models/qwen/Qwen3-1.7B-Q4_K_M.gguf",
+   "bytes": 1107409472,
+   "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "qwen3-1.7b",
+    "thinking_setting": "default",
+    "load_seconds": 1.0,
+    "generation_seconds": 0.3,
+    "generated_tokens": 20,
+    "tokens_per_second": 67.0,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": true,
+    "think_block_nonempty": false,
+    "raw_output": "<think>\n</think>\n\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 183,
+    "gpu_peak_mib": 2098,
+    "gpu_peak_above_baseline_mib": 1915,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   },
+   "off": {
+    "model": "qwen3-1.7b",
+    "thinking_setting": "off",
+    "load_seconds": 0.9,
+    "generation_seconds": 0.26,
+    "generated_tokens": 16,
+    "tokens_per_second": 60.8,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 181,
+    "gpu_peak_mib": 2103,
+    "gpu_peak_above_baseline_mib": 1922,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "thinking_switch_works": false,
+  "deleted_after_test": true
+ },
+ "qwen2.5-3b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+   "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "local_path": "models/qwen/qwen2.5-3b-instruct-q4_k_m.gguf",
+   "bytes": 2104932768,
+   "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "qwen2.5-3b",
+    "thinking_setting": "default",
+    "load_seconds": 1.3,
+    "generation_seconds": 0.37,
+    "generated_tokens": 16,
+    "tokens_per_second": 43.3,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 286,
+    "gpu_peak_mib": 2687,
+    "gpu_peak_above_baseline_mib": 2401,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "qwen3-4b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "Qwen/Qwen3-4B-GGUF",
+   "file": "Qwen3-4B-Q4_K_M.gguf",
+   "local_path": "models/qwen/Qwen3-4B-Q4_K_M.gguf",
+   "bytes": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "qwen3-4b",
+    "thinking_setting": "default",
+    "load_seconds": 1.6,
+    "generation_seconds": 1.79,
+    "generated_tokens": 111,
+    "tokens_per_second": 62.0,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": true,
+    "think_block_nonempty": true,
+    "raw_output": "<think>\nOkay, the user is asking for the current time in Paris. I need to use the get_time tool. The tool requires the city name as an argument. The city here is Paris. So I should call get_time with the city parameter set to \"Paris\". Let me make sure the JSON is correctly formatted. The tool name is get_time, and the arguments should be {\"city\": \"Paris\"}. That's all. No other parameters needed.\n</think>\n\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 199,
+    "gpu_peak_mib": 3619,
+    "gpu_peak_above_baseline_mib": 3420,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   },
+   "off": {
+    "model": "qwen3-4b",
+    "thinking_setting": "off",
+    "load_seconds": 1.5,
+    "generation_seconds": 0.4,
+    "generated_tokens": 16,
+    "tokens_per_second": 40.3,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 259,
+    "gpu_peak_mib": 3609,
+    "gpu_peak_above_baseline_mib": 3350,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "thinking_switch_works": true,
+  "deleted_after_test": true
+ },
+ "smollm2-1.7b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+   "file": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+   "local_path": "models/smollm/SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+   "bytes": 1055609824,
+   "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "smollm2-1.7b",
+    "thinking_setting": "default",
+    "load_seconds": 0.8,
+    "generation_seconds": 0.27,
+    "generated_tokens": 18,
+    "tokens_per_second": 66.9,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 217,
+    "gpu_peak_mib": 2395,
+    "gpu_peak_above_baseline_mib": 2178,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "smollm3-3b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "ggml-org/SmolLM3-3B-GGUF",
+   "file": "SmolLM3-Q4_K_M.gguf",
+   "local_path": "models/smollm/SmolLM3-Q4_K_M.gguf",
+   "bytes": 1915305312,
+   "sha256": "8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "smollm3-3b",
+    "thinking_setting": "default",
+    "load_seconds": 1.4,
+    "generation_seconds": 3.33,
+    "generated_tokens": 260,
+    "tokens_per_second": 78.0,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": true,
+    "think_block_nonempty": true,
+    "raw_output": "<think>\nOkay, let's see. The user is asking, \"What time is it in Paris?\" I need to use the available tool to get the current local time in Paris.\n\nLooking at the tool schema provided, there's a tool called \"get_time\" that can get the current local time in a specified city. The arguments required are a \"city\" which must be a string and is required. \n\nSo, the city here is Paris. I need to construct the arguments for the tool. The city argument should be \"Paris\". \n\nThe correct JSON object should have the tool name as \"get_time\" and the arguments as {\"city\": \"Paris\"}. I need to make sure that the JSON is properly formatted without any markdown and that it's a single object as specified. \n\nLet me double-check the schema to confirm that the tool exists and the arguments are correctly structured. Yes, the tool is listed and the city is a required string. So the answer should be valid. \n\nNo other tools are needed here. The user's question is straightforward and matches the tool's functionality. Therefore, the response should be the JSON object with the tool name and the Paris city as the argument.\n</think>\n\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 132,
+    "gpu_peak_mib": 2679,
+    "gpu_peak_above_baseline_mib": 2547,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   },
+   "off": {
+    "model": "smollm3-3b",
+    "thinking_setting": "off",
+    "load_seconds": 1.3,
+    "generation_seconds": 0.36,
+    "generated_tokens": 16,
+    "tokens_per_second": 44.6,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 189,
+    "gpu_peak_mib": 2632,
+    "gpu_peak_above_baseline_mib": 2443,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "thinking_switch_works": true,
+  "deleted_after_test": true
+ },
+ "granite-3.1-2b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "bartowski/granite-3.1-2b-instruct-GGUF",
+   "file": "granite-3.1-2b-instruct-Q4_K_M.gguf",
+   "local_path": "models/granite/granite-3.1-2b-instruct-Q4_K_M.gguf",
+   "bytes": 1545295424,
+   "sha256": "774269c82fde2720ea18dcf457fb5bd028fe096139a0735f4ad59c0a270cfc9c",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "granite-3.1-2b",
+    "thinking_setting": "default",
+    "load_seconds": 1.1,
+    "generation_seconds": 0.44,
+    "generated_tokens": 27,
+    "tokens_per_second": 61.2,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\n  \"name\": \"get_time\",\n  \"arguments\": {\n    \"city\": \"Paris\"\n  }\n}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 147,
+    "gpu_peak_mib": 2349,
+    "gpu_peak_above_baseline_mib": 2202,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "granite-3.2-2b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "bartowski/ibm-granite_granite-3.2-2b-instruct-GGUF",
+   "file": "ibm-granite_granite-3.2-2b-instruct-Q4_K_M.gguf",
+   "local_path": "models/granite/ibm-granite_granite-3.2-2b-instruct-Q4_K_M.gguf",
+   "bytes": 1545296512,
+   "sha256": "e1b915b0849becf4fdda188dee7b09cbebbfabd71c6f3f2b75dd3eca0a8fded1",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "granite-3.2-2b",
+    "thinking_setting": "default",
+    "load_seconds": 1.0,
+    "generation_seconds": 0.43,
+    "generated_tokens": 27,
+    "tokens_per_second": 63.0,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\n  \"name\": \"get_time\",\n  \"arguments\": {\n    \"city\": \"Paris\"\n  }\n}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 189,
+    "gpu_peak_mib": 2384,
+    "gpu_peak_above_baseline_mib": 2195,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "granite-3.3-2b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "ibm-granite/granite-3.3-2b-instruct-GGUF",
+   "file": "granite-3.3-2b-instruct-Q4_K_M.gguf",
+   "local_path": "models/granite/granite-3.3-2b-instruct-Q4_K_M.gguf",
+   "bytes": 1545303328,
+   "sha256": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "granite-3.3-2b",
+    "thinking_setting": "default",
+    "load_seconds": 5.5,
+    "generation_seconds": 1.32,
+    "generated_tokens": 18,
+    "tokens_per_second": 13.6,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 1301,
+    "gpu_peak_mib": 3499,
+    "gpu_peak_above_baseline_mib": 2198,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "falcon3-3b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "tiiuae/Falcon3-3B-Instruct-GGUF",
+   "file": "Falcon3-3B-Instruct-q4_k_m.gguf",
+   "local_path": "models/falcon/Falcon3-3B-Instruct-q4_k_m.gguf",
+   "bytes": 2005684448,
+   "sha256": "ac9bc2edb58a961f77db11ae89e7f23b610d8b15c2ef603d1e7cb390c50d1aad",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "falcon3-3b",
+    "thinking_setting": "default",
+    "load_seconds": 5.8,
+    "generation_seconds": 1.27,
+    "generated_tokens": 21,
+    "tokens_per_second": 16.5,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 1324,
+    "gpu_peak_mib": 3740,
+    "gpu_peak_above_baseline_mib": 2416,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "falcon-h1-3b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "tiiuae/Falcon-H1-3B-Instruct-GGUF",
+   "file": "Falcon-H1-3B-Instruct-Q4_K_M.gguf",
+   "local_path": "models/falcon/Falcon-H1-3B-Instruct-Q4_K_M.gguf",
+   "bytes": 1888612384,
+   "sha256": "1926265eab19b0e47f0c2739e499a18e388373a616d71a218b924d5b95bdf702",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "falcon-h1-3b",
+    "thinking_setting": "default",
+    "load_seconds": 1.7,
+    "generation_seconds": 1.0,
+    "generated_tokens": 23,
+    "tokens_per_second": 23.0,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 1330,
+    "gpu_peak_mib": 3520,
+    "gpu_peak_above_baseline_mib": 2190,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "ministral-8b-2410": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "bartowski/Ministral-8B-Instruct-2410-GGUF",
+   "file": "Ministral-8B-Instruct-2410-Q4_K_M.gguf",
+   "local_path": "models/mistral/Ministral-8B-Instruct-2410-Q4_K_M.gguf",
+   "bytes": 4911500096,
+   "sha256": "bbe8d91c196491b1802b20aba121d2ef38945a8e6c6c6a8710bfd2ef393fe73f",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "ministral-8b-2410",
+    "thinking_setting": "default",
+    "load_seconds": 2.5,
+    "generation_seconds": 0.81,
+    "generated_tokens": 16,
+    "tokens_per_second": 19.7,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 61,
+    "gpu_peak_mib": 5451,
+    "gpu_peak_above_baseline_mib": 5390,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "ministral-3-8b-2512": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+   "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+   "local_path": "models/mistral/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+   "bytes": 5198911904,
+   "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "error": "ain\n    child(a.child, a.thinking)\n  File \"C:\\projects\\versiondrift-agent\\scripts\\exploratory\\confirm_round_load_test.py\", line 154, in child\n    client = LlamaCppClient(cfg)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\projects\\versiondrift-agent\\upgradecanary\\model\\llama_cpp_client.py\", line 170, in __init__\n    self._llm = Llama(\n                ^^^^^^\n  File \"C:\\projects\\versiondrift-agent\\.venv\\Lib\\site-packages\\llama_cpp\\llama.py\", line 388, in __init__\n    internals.LlamaModel(\n  File \"C:\\projects\\versiondrift-agent\\.venv\\Lib\\site-packages\\llama_cpp\\_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: C:\\projects\\versiondrift-agent\\models\\mistral\\Ministral-3-8B-Instruct-2512-Q4_K_M.gguf\n",
+    "gpu_baseline_mib": 61,
+    "gpu_peak_mib": 153,
+    "gpu_peak_above_baseline_mib": 92,
+    "fits_8gb": false,
+    "child_exit_code": 1
+   }
+  },
+  "deleted_after_test": true
+ },
+ "olmo-2-7b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "allenai/OLMo-2-1124-7B-Instruct-GGUF",
+   "file": "olmo-2-1124-7B-instruct-Q4_K_M.gguf",
+   "local_path": "models/olmo/olmo-2-1124-7B-instruct-Q4_K_M.gguf",
+   "bytes": 4472020256,
+   "sha256": "e08112e5f84aab7c05fa6e713c58e5214cd5d8e32ed773ff3354b006eed41b95",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "olmo-2-7b",
+    "thinking_setting": "default",
+    "load_seconds": 2.1,
+    "generation_seconds": 0.52,
+    "generated_tokens": 16,
+    "tokens_per_second": 30.6,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 111,
+    "gpu_peak_mib": 6629,
+    "gpu_peak_above_baseline_mib": 6518,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "olmo-3-7b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "bartowski/allenai_Olmo-3-7B-Instruct-GGUF",
+   "file": "allenai_Olmo-3-7B-Instruct-Q4_K_M.gguf",
+   "local_path": "models/olmo/allenai_Olmo-3-7B-Instruct-Q4_K_M.gguf",
+   "bytes": 4471601792,
+   "sha256": "f20a42d5d72d467c11aebd2de940389c4ad9511febf14957dbcfd3789bedf3bf",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "olmo-3-7b",
+    "thinking_setting": "default",
+    "load_seconds": 9.8,
+    "generation_seconds": 0.91,
+    "generated_tokens": 16,
+    "tokens_per_second": 17.5,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 101,
+    "gpu_peak_mib": 6642,
+    "gpu_peak_above_baseline_mib": 6541,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "minicpm4-8b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "openbmb/MiniCPM4-8B-GGUF",
+   "file": "MiniCPM4-8B-Q4_K_M.gguf",
+   "local_path": "models/minicpm/MiniCPM4-8B-Q4_K_M.gguf",
+   "bytes": 4965526048,
+   "sha256": "80b99ec4ceac302e7d474c8659e96b9f6c3bbeb73c41b2ef841c7fcb6d8250f3",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "minicpm4-8b",
+    "thinking_setting": "default",
+    "load_seconds": 2.2,
+    "generation_seconds": 0.9,
+    "generated_tokens": 31,
+    "tokens_per_second": 34.4,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\n    \"name\": \"get_time\",\n    \"arguments\": {\n        \"city\": \"Paris\"\n    }\n}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 99,
+    "gpu_peak_mib": 5222,
+    "gpu_peak_above_baseline_mib": 5123,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "deleted_after_test": true
+ },
+ "minicpm4.1-8b": {
+  "label": "FEASIBILITY CHECK, not a result",
+  "download": {
+   "repo": "openbmb/MiniCPM4.1-8B-GGUF",
+   "file": "MiniCPM4.1-8B-Q4_K_M.gguf",
+   "local_path": "models/minicpm/MiniCPM4.1-8B-Q4_K_M.gguf",
+   "bytes": 4965526048,
+   "sha256": "9d2ffb9145bf7a88ddb94b2542b42d925293666c42962aa158eeb62fc9708654",
+   "sha256_matches_huggingface": true
+  },
+  "tests": {
+   "default": {
+    "model": "minicpm4.1-8b",
+    "thinking_setting": "default",
+    "load_seconds": 2.2,
+    "generation_seconds": 0.8,
+    "generated_tokens": 27,
+    "tokens_per_second": 33.7,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": true,
+    "think_block_nonempty": false,
+    "raw_output": "<think>\n\n</think>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 99,
+    "gpu_peak_mib": 5222,
+    "gpu_peak_above_baseline_mib": 5123,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   },
+   "off": {
+    "model": "minicpm4.1-8b",
+    "thinking_setting": "off",
+    "load_seconds": 2.1,
+    "generation_seconds": 0.63,
+    "generated_tokens": 18,
+    "tokens_per_second": 28.5,
+    "hit_1024_limit": false,
+    "parseable_call_main_rule": true,
+    "correct_call_main_rule": true,
+    "correct_call_strict_thinking_rule": true,
+    "output_has_think_block": false,
+    "think_block_nonempty": false,
+    "raw_output": "{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}",
+    "native_chat_template_found": true,
+    "gpu_baseline_mib": 99,
+    "gpu_peak_mib": 5224,
+    "gpu_peak_above_baseline_mib": 5125,
+    "fits_8gb": true,
+    "child_exit_code": 0
+   }
+  },
+  "thinking_switch_works": false,
+  "deleted_after_test": true
+ }
+}
