@@ -1,0 +1,534 @@
+{
+ "plan": "plan-confirm-v1",
+ "results_folder": "results_confirm",
+ "deadline_utc": "2026-12-10T18:29:00+00:00",
+ "deadline_local": "2026-12-10 23:59 IST",
+ "run_seed": 1234,
+ "n_trials": 10,
+ "trial_temperatures": [
+  0.0,
+  0.7,
+  0.7,
+  0.7,
+  0.7,
+  0.7,
+  0.7,
+  0.7,
+  0.7,
+  0.7
+ ],
+ "conditions": {
+  "D": {
+   "build_config_protocol": "D",
+   "trial_seeds": [
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243
+   ]
+  },
+  "F1": {
+   "build_config_protocol": "F1",
+   "trial_seeds": [
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243
+   ]
+  },
+  "F2": {
+   "build_config_protocol": "F2",
+   "trial_seeds": [
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243
+   ]
+  },
+  "D_RERUN": {
+   "build_config_protocol": "D",
+   "trial_seeds": [
+    5678,
+    5679,
+    5680,
+    5681,
+    5682,
+    5683,
+    5684,
+    5685,
+    5686,
+    5687
+   ]
+  }
+ },
+ "suites": {
+  "synthetic": "data/base_tasks.jsonl",
+  "bfcl_simple": "data/bfcl_tasks.jsonl",
+  "bfcl_multiple": "data/bfcl_multiple_tasks.jsonl"
+ },
+ "tasks_per_suite": 100,
+ "conditions_per_run": [
+  "baseline",
+  "schema_drift",
+  "fault_reporting"
+ ],
+ "models": {
+  "qwen2.5-3b": {
+   "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+   "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+   "bytes": 2104932768,
+   "local_path": "models/qwen/qwen2.5-3b-instruct-q4_k_m.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "qwen3-4b": {
+   "repo": "Qwen/Qwen3-4B-GGUF",
+   "file": "Qwen3-4B-Q4_K_M.gguf",
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "bytes": 2497280256,
+   "local_path": "models/qwen/Qwen3-4B-Q4_K_M.gguf",
+   "thinking_by_default": true,
+   "conditions": [
+    "D",
+    "F1",
+    "F2",
+    "D_RERUN"
+   ]
+  },
+  "qwen2.5-1.5b": {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+   "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+   "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "bytes": 1117320736,
+   "local_path": "models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "qwen3-1.7b": {
+   "repo": "unsloth/Qwen3-1.7B-GGUF",
+   "file": "Qwen3-1.7B-Q4_K_M.gguf",
+   "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+   "bytes": 1107409472,
+   "local_path": "models/qwen/Qwen3-1.7B-Q4_K_M.gguf",
+   "thinking_by_default": true,
+   "conditions": [
+    "D",
+    "F1",
+    "F2",
+    "D_RERUN"
+   ]
+  },
+  "smollm2-1.7b": {
+   "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+   "file": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+   "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
+   "bytes": 1055609824,
+   "local_path": "models/smollm/SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "smollm3-3b": {
+   "repo": "ggml-org/SmolLM3-3B-GGUF",
+   "file": "SmolLM3-Q4_K_M.gguf",
+   "sha256": "8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e",
+   "bytes": 1915305312,
+   "local_path": "models/smollm/SmolLM3-Q4_K_M.gguf",
+   "thinking_by_default": true,
+   "conditions": [
+    "D",
+    "F1",
+    "F2",
+    "D_RERUN"
+   ]
+  },
+  "minicpm4-8b": {
+   "repo": "openbmb/MiniCPM4-8B-GGUF",
+   "file": "MiniCPM4-8B-Q4_K_M.gguf",
+   "sha256": "80b99ec4ceac302e7d474c8659e96b9f6c3bbeb73c41b2ef841c7fcb6d8250f3",
+   "bytes": 4965526048,
+   "local_path": "models/minicpm/MiniCPM4-8B-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "minicpm4.1-8b": {
+   "repo": "openbmb/MiniCPM4.1-8B-GGUF",
+   "file": "MiniCPM4.1-8B-Q4_K_M.gguf",
+   "sha256": "9d2ffb9145bf7a88ddb94b2542b42d925293666c42962aa158eeb62fc9708654",
+   "bytes": 4965526048,
+   "local_path": "models/minicpm/MiniCPM4.1-8B-Q4_K_M.gguf",
+   "thinking_by_default": true,
+   "conditions": [
+    "D",
+    "F1",
+    "F2",
+    "D_RERUN"
+   ]
+  },
+  "qwen2-1.5b": {
+   "repo": "Qwen/Qwen2-1.5B-Instruct-GGUF",
+   "file": "qwen2-1_5b-instruct-q4_k_m.gguf",
+   "sha256": "f521a15453fd7f820e8467f4a307c99e44f5ab9cc24273d2fe67cd7cb1288f05",
+   "bytes": 986045824,
+   "local_path": "models/qwen/qwen2-1_5b-instruct-q4_k_m.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "granite-3.1-2b": {
+   "repo": "bartowski/granite-3.1-2b-instruct-GGUF",
+   "file": "granite-3.1-2b-instruct-Q4_K_M.gguf",
+   "sha256": "774269c82fde2720ea18dcf457fb5bd028fe096139a0735f4ad59c0a270cfc9c",
+   "bytes": 1545295424,
+   "local_path": "models/granite/granite-3.1-2b-instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "granite-3.2-2b": {
+   "repo": "bartowski/ibm-granite_granite-3.2-2b-instruct-GGUF",
+   "file": "ibm-granite_granite-3.2-2b-instruct-Q4_K_M.gguf",
+   "sha256": "e1b915b0849becf4fdda188dee7b09cbebbfabd71c6f3f2b75dd3eca0a8fded1",
+   "bytes": 1545296512,
+   "local_path": "models/granite/ibm-granite_granite-3.2-2b-instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "granite-3.3-2b": {
+   "repo": "ibm-granite/granite-3.3-2b-instruct-GGUF",
+   "file": "granite-3.3-2b-instruct-Q4_K_M.gguf",
+   "sha256": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+   "bytes": 1545303328,
+   "local_path": "models/granite/granite-3.3-2b-instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "falcon3-3b": {
+   "repo": "tiiuae/Falcon3-3B-Instruct-GGUF",
+   "file": "Falcon3-3B-Instruct-q4_k_m.gguf",
+   "sha256": "ac9bc2edb58a961f77db11ae89e7f23b610d8b15c2ef603d1e7cb390c50d1aad",
+   "bytes": 2005684448,
+   "local_path": "models/falcon/Falcon3-3B-Instruct-q4_k_m.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "falcon-h1-3b": {
+   "repo": "tiiuae/Falcon-H1-3B-Instruct-GGUF",
+   "file": "Falcon-H1-3B-Instruct-Q4_K_M.gguf",
+   "sha256": "1926265eab19b0e47f0c2739e499a18e388373a616d71a218b924d5b95bdf702",
+   "bytes": 1888612384,
+   "local_path": "models/falcon/Falcon-H1-3B-Instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "olmo-2-7b": {
+   "repo": "allenai/OLMo-2-1124-7B-Instruct-GGUF",
+   "file": "olmo-2-1124-7B-instruct-Q4_K_M.gguf",
+   "sha256": "e08112e5f84aab7c05fa6e713c58e5214cd5d8e32ed773ff3354b006eed41b95",
+   "bytes": 4472020256,
+   "local_path": "models/olmo/olmo-2-1124-7B-instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  },
+  "olmo-3-7b": {
+   "repo": "bartowski/allenai_Olmo-3-7B-Instruct-GGUF",
+   "file": "allenai_Olmo-3-7B-Instruct-Q4_K_M.gguf",
+   "sha256": "f20a42d5d72d467c11aebd2de940389c4ad9511febf14957dbcfd3789bedf3bf",
+   "bytes": 4471601792,
+   "local_path": "models/olmo/allenai_Olmo-3-7B-Instruct-Q4_K_M.gguf",
+   "thinking_by_default": false,
+   "conditions": [
+    "D",
+    "F1",
+    "D_RERUN"
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "name": "minicpm4-8b->minicpm4.1-8b",
+   "old": "minicpm4-8b",
+   "new": "minicpm4.1-8b",
+   "kind": "thinking",
+   "machine": "kaggle"
+  },
+  {
+   "name": "qwen2.5-3b->qwen3-4b",
+   "old": "qwen2.5-3b",
+   "new": "qwen3-4b",
+   "kind": "thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "smollm2-1.7b->smollm3-3b",
+   "old": "smollm2-1.7b",
+   "new": "smollm3-3b",
+   "kind": "thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "qwen2-1.5b->qwen2.5-1.5b",
+   "old": "qwen2-1.5b",
+   "new": "qwen2.5-1.5b",
+   "kind": "non-thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "qwen2.5-1.5b->qwen3-1.7b",
+   "old": "qwen2.5-1.5b",
+   "new": "qwen3-1.7b",
+   "kind": "thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "olmo-2-7b->olmo-3-7b",
+   "old": "olmo-2-7b",
+   "new": "olmo-3-7b",
+   "kind": "non-thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "granite-3.1-2b->granite-3.2-2b",
+   "old": "granite-3.1-2b",
+   "new": "granite-3.2-2b",
+   "kind": "non-thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "granite-3.2-2b->granite-3.3-2b",
+   "old": "granite-3.2-2b",
+   "new": "granite-3.3-2b",
+   "kind": "non-thinking",
+   "machine": "laptop"
+  },
+  {
+   "name": "falcon3-3b->falcon-h1-3b",
+   "old": "falcon3-3b",
+   "new": "falcon-h1-3b",
+   "kind": "non-thinking",
+   "machine": "laptop"
+  }
+ ],
+ "machines": {
+  "laptop": {
+   "model_order": [
+    "qwen2.5-3b",
+    "qwen3-4b",
+    "smollm2-1.7b",
+    "smollm3-3b",
+    "qwen2-1.5b",
+    "qwen2.5-1.5b",
+    "qwen3-1.7b",
+    "olmo-2-7b",
+    "olmo-3-7b",
+    "granite-3.1-2b",
+    "granite-3.2-2b",
+    "granite-3.3-2b",
+    "falcon3-3b",
+    "falcon-h1-3b"
+   ],
+   "units": 1350,
+   "estimated_hours": 113.0,
+   "disk_plan": [
+    [
+     "download",
+     "qwen2.5-3b"
+    ],
+    [
+     "delete",
+     "qwen2.5-3b"
+    ],
+    [
+     "download",
+     "qwen3-4b"
+    ],
+    [
+     "delete",
+     "qwen3-4b"
+    ],
+    [
+     "download",
+     "smollm2-1.7b"
+    ],
+    [
+     "delete",
+     "smollm2-1.7b"
+    ],
+    [
+     "download",
+     "smollm3-3b"
+    ],
+    [
+     "delete",
+     "smollm3-3b"
+    ],
+    [
+     "download",
+     "qwen2-1.5b"
+    ],
+    [
+     "delete",
+     "qwen2-1.5b"
+    ],
+    [
+     "download",
+     "qwen2.5-1.5b"
+    ],
+    [
+     "delete",
+     "qwen2.5-1.5b"
+    ],
+    [
+     "download",
+     "qwen3-1.7b"
+    ],
+    [
+     "delete",
+     "qwen3-1.7b"
+    ],
+    [
+     "download",
+     "olmo-2-7b"
+    ],
+    [
+     "delete",
+     "olmo-2-7b"
+    ],
+    [
+     "download",
+     "olmo-3-7b"
+    ],
+    [
+     "delete",
+     "olmo-3-7b"
+    ],
+    [
+     "download",
+     "granite-3.1-2b"
+    ],
+    [
+     "delete",
+     "granite-3.1-2b"
+    ],
+    [
+     "download",
+     "granite-3.2-2b"
+    ],
+    [
+     "delete",
+     "granite-3.2-2b"
+    ],
+    [
+     "download",
+     "granite-3.3-2b"
+    ],
+    [
+     "delete",
+     "granite-3.3-2b"
+    ],
+    [
+     "download",
+     "falcon3-3b"
+    ],
+    [
+     "delete",
+     "falcon3-3b"
+    ],
+    [
+     "download",
+     "falcon-h1-3b"
+    ],
+    [
+     "delete",
+     "falcon-h1-3b"
+    ]
+   ]
+  },
+  "kaggle": {
+   "model_order": [
+    "minicpm4-8b",
+    "minicpm4.1-8b"
+   ],
+   "units": 210,
+   "estimated_hours": 52.9,
+   "disk_plan": [
+    [
+     "download",
+     "minicpm4-8b"
+    ],
+    [
+     "delete",
+     "minicpm4-8b"
+    ],
+    [
+     "download",
+     "minicpm4.1-8b"
+    ],
+    [
+     "delete",
+     "minicpm4.1-8b"
+    ]
+   ]
+  }
+ }
+}

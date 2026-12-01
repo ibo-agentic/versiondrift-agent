@@ -1009,3 +1009,12 @@ Implemented in `scripts/phase2/w6_sample.py` (frame, allocation, draw) with test
 ### 2026-11-14 (m) — Addendum bug: excluding-qwen25->qwen3 S1 table reused full-data point estimates
 
 Found after the addendum had run (tag pre-analysis-v2.2, output in `analysis_out_v3/addendum/`), while computing exploratory equivalence bounds. In `s1_factors_excl_qwen25_qwen3.csv` the bootstrap (interval, one-sided p, Holm p) left the qwen25->qwen3 pair out, but the point estimates (`n_decisions`, `k_factor_flips`, `k_rerun_flips`, `f_F`, `r_on_same_decisions`, `e_F`) were still computed on all pairs. For F1 the reported interval (-33.3 to -3.7 points) therefore did not contain its own reported point estimate (+3.3). Fix: `observed()` and `summarize()` in `vdanalysis/phase2/addendum/s1_noise.py` now compute the point estimates on the pairs the bootstrap resampled (`boot["pairs"]`), so they match the interval. No other change: the all-pairs S1 table, S2-S9, P1-P7 and every other output are unaffected by construction, and this is checked by a file-by-file diff of the rerun addendum against the first one. Test: test_s1_excluding_a_pair_reports_point_estimates_on_the_reduced_data (fails without the fix, passes with it). No Phase 2 hypothesis, threshold, gate or control is changed.
+
+## 2026-12-01 - Confirmation round (PLAN_CONFIRM.md, tag plan-confirm-v1): planned differences from the main study
+
+**Written before any run of the round.** The round is a separate study with its own plan. It changes nothing in the main study (P1-P7, S1-S9, thresholds, gates, controls). Its planned differences from the main study's design:
+
+1. **No R.** R's generic-JSON grammar blocks thinking (entry 2026-10-08 above: "F4/R: Qwen3's generic-JSON grammar also blocks thinking"), so thinking models would be confounded under R. Both of the round's predictions concern D, F1 and F2.
+2. **One run per trial.** Each trial is a separate run, joined with `vdanalysis/phase2/merge.py` `merge_parts`. A crash then loses at most one trial, and finished trials are never redone. Split runs reproduce single runs' strict scores 100% (W0, PLAN_PHASE2 section 2).
+3. **Separate results folder:** `results_confirm/`, not `results_v3/`.
+4. **Hardware.** The MiniCPM pair runs on Kaggle 2 x T4; the other 8 pairs on the laptop. Both models of a pair always run on the same machine.

@@ -31,3 +31,6 @@ CLAUDE.md
 kaggle_download/
 analysis_out_v3_p7/
 w6_labels/private/
+
+# Confirmation round results (plan-confirm-v1) live in results_confirm/ (git-ignored like results_v3/, backed up to OneDrive)
+results_confirm/
