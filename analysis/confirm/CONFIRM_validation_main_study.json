@@ -1,0 +1,101 @@
+{
+ "pairs": [
+  {
+   "pair": "qwen25->qwen3",
+   "status": "run",
+   "suites": {
+    "synthetic": {
+     "D": {
+      "label": "harmful",
+      "diff": -0.11249999999999999,
+      "n_records": 2000
+     },
+     "F1": {
+      "label": "neutral",
+      "diff": 0.038500000000000006,
+      "n_records": 2000
+     },
+     "F2": {
+      "label": "beneficial",
+      "diff": 0.084,
+      "n_records": 2000
+     },
+     "F2_missing": false,
+     "pattern": true,
+     "newer_D_cutoff": {
+      "records": 2000,
+      "failing": 400,
+      "failing_cut_off": 365,
+      "cut_off": 390,
+      "failing_cut_off_share": 0.9125,
+      "cut_off_rate": 0.195
+     },
+     "mechanism_consistent": true
+    },
+    "bfcl_simple": {
+     "D": {
+      "label": "harmful",
+      "diff": -0.35350000000000004,
+      "n_records": 2000
+     },
+     "F1": {
+      "label": "neutral",
+      "diff": 0.0135,
+      "n_records": 2000
+     },
+     "F2": {
+      "label": "beneficial",
+      "diff": 0.07050000000000001,
+      "n_records": 2000
+     },
+     "F2_missing": false,
+     "pattern": true,
+     "newer_D_cutoff": {
+      "records": 2000,
+      "failing": 960,
+      "failing_cut_off": 888,
+      "cut_off": 918,
+      "failing_cut_off_share": 0.925,
+      "cut_off_rate": 0.459
+     },
+     "mechanism_consistent": true
+    },
+    "bfcl_multiple": {
+     "D": {
+      "label": "harmful",
+      "diff": -0.48,
+      "n_records": 2000
+     },
+     "F1": {
+      "label": "neutral",
+      "diff": -0.0195,
+      "n_records": 2000
+     },
+     "F2": {
+      "label": "beneficial",
+      "diff": 0.054,
+      "n_records": 2000
+     },
+     "F2_missing": false,
+     "pattern": true,
+     "newer_D_cutoff": {
+      "records": 2000,
+      "failing": 1171,
+      "failing_cut_off": 1105,
+      "cut_off": 1131,
+      "failing_cut_off_share": 0.9436379163108455,
+      "cut_off_rate": 0.5655
+     },
+     "mechanism_consistent": true
+    }
+   },
+   "suites_with_pattern": 3,
+   "shows_pattern": true
+  }
+ ],
+ "n_pairs": 1,
+ "n_show": 1,
+ "band": "not supported",
+ "not_run": [],
+ "family": null
+}
