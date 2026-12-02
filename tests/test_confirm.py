@@ -323,3 +323,107 @@ def test_notebook_builds_and_uses_the_plan_modules():
     for needle in ("scripts.confirm.kaggle_lane", "scripts.confirm.import_kaggle", "kaggle_install", "EXPECTED_PLAN = \"plan-confirm-v1\"",
                    "SESSION_BUDGET_HOURS = 11.0", "2 x Tesla T4"):
         assert needle in src, needle
+
+
+# ---- download step (DEVIATIONS 2026-12-02): retry with resume, pre-placed file, wrong file refused ----
+def _fake_model(monkeypatch, tmp_path, data=b"x" * 1000):
+    import hashlib
+    from scripts.confirm import fetch as F
+    repo, fname, _, _, local, think = P.MODELS["qwen2.5-3b"]
+    monkeypatch.setitem(P.MODELS, "qwen2.5-3b", (repo, fname, hashlib.sha256(data).hexdigest(), len(data), local, think))
+    monkeypatch.setattr(F, "_sleep", lambda s: None)
+    return F, tmp_path / local, data
+
+
+def test_download_retries_and_resumes_the_partial_file(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    part = dst.with_suffix(dst.suffix + ".part")
+    calls = []
+
+    def flaky(url, p):                           # each attempt appends 300 bytes (curl -C -), then the connection is reset
+        calls.append(p.stat().st_size if p.exists() else 0)
+        with open(p, "ab") as fh:
+            fh.write(data[len(calls) * 0 + (p.stat().st_size if p.exists() else 0):][:300])
+        return 56 if p.stat().st_size < len(data) else 0
+    monkeypatch.setattr(F, "_curl", flaky)
+    logs = []
+    out = F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: logs.append((k, m)))
+    assert out == dst and dst.read_bytes() == data and not part.exists()
+    assert calls == [0, 300, 600, 900]                       # every retry continued from where the last one stopped
+    assert [k for k, _ in logs] == ["download_retry"] * 3 and "waiting 15 s" in logs[0][1]
+
+
+def test_download_waits_grow_and_it_gives_up_without_progress(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    waits, t = [], [0.0]
+    monkeypatch.setattr(F, "_sleep", lambda s: (waits.append(s), t.__setitem__(0, t[0] + s)))
+    monkeypatch.setattr(F, "_clock", lambda: t[0])
+    monkeypatch.setattr(F, "_curl", lambda url, p: 56)
+    with pytest.raises(F.FetchError, match="no progress"):
+        F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: None)
+    assert waits[:6] == [15, 30, 60, 120, 240, 480] and max(waits) == 600
+    assert 6000 < sum(waits) <= 7200                         # about 2 hours
+
+
+def test_progress_resets_the_waits(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    waits, n = [], [0]
+    monkeypatch.setattr(F, "_sleep", lambda s: waits.append(s))
+
+    def grow(url, p):
+        n[0] += 1
+        with open(p, "ab") as fh:
+            fh.write(data[(p.stat().st_size if p.exists() else 0):][:100])
+        return 56 if p.stat().st_size < len(data) else 0
+    monkeypatch.setattr(F, "_curl", grow)
+    F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: None)
+    assert set(waits) == {15}                                # progress every time: the wait never grows
+
+
+def test_a_correct_preplaced_file_is_used_without_downloading(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    dst.parent.mkdir(parents=True)
+    dst.write_bytes(data)
+    monkeypatch.setattr(F, "_curl", lambda *a: pytest.fail("must not download"))
+    logs = []
+    assert F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: logs.append(k)) == dst and logs == ["preplaced"]
+
+
+def test_a_correct_file_in_the_flat_models_folder_is_moved_into_place(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    flat = tmp_path / "models" / P.MODELS["qwen2.5-3b"][1]
+    flat.parent.mkdir(parents=True, exist_ok=True)
+    flat.write_bytes(data)
+    monkeypatch.setattr(F, "_curl", lambda *a: pytest.fail("must not download"))
+    assert F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: None) == dst and dst.read_bytes() == data and not flat.exists()
+
+
+def test_a_wrong_preplaced_file_is_refused_and_deleted(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    dst.parent.mkdir(parents=True)
+    dst.write_bytes(b"y" * len(data))                       # right size, wrong content
+    assert not F.verified("qwen2.5-3b", tmp_path)
+    monkeypatch.setattr(F, "_curl", lambda *a: 56)
+    monkeypatch.setattr(F, "GIVE_UP_S", 0)
+    logs = []
+    with pytest.raises(F.FetchError):
+        F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: logs.append(k))
+    assert logs[0] == "wrong_file" and not dst.exists()
+
+
+def test_a_download_with_the_wrong_checksum_is_deleted(monkeypatch, tmp_path):
+    F, dst, data = _fake_model(monkeypatch, tmp_path)
+    monkeypatch.setattr(F, "_curl", lambda url, p: (p.write_bytes(b"z" * len(data)), 0)[1])
+    with pytest.raises(F.FetchError, match="does not match"):
+        F.fetch("qwen2.5-3b", tmp_path, log=lambda k, m: None)
+    assert not dst.exists()
+
+
+def test_download_list_has_every_laptop_model(capsys):
+    from scripts.confirm import fetch as F
+    assert F.main([]) == 0
+    out = capsys.readouterr().out
+    for m in P.machine_models("laptop"):
+        repo, fname, sha, size, local, _ = P.MODELS[m]
+        assert f"https://huggingface.co/{repo}/resolve/main/{fname}" in out and sha in out and str(size) in out
+    assert "minicpm" not in out

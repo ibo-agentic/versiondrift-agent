@@ -102,7 +102,7 @@ def main(argv=None, root: Path = REPO_ROOT) -> int:
             if not fetch.verified(u["model"], root):
                 event(root, "download", f"{u['model']}: downloading and checking SHA-256")
                 try:
-                    fetch.fetch(u["model"], root)
+                    fetch.fetch(u["model"], root, log=lambda kind, msg: event(root, kind, msg), deadline=DEADLINE_UTC)
                 except fetch.FetchError as e:
                     event(root, "crash", f"download failed: {e}", deviation=True)
                     return 1

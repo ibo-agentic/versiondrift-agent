@@ -1018,3 +1018,21 @@ Found after the addendum had run (tag pre-analysis-v2.2, output in `analysis_out
 2. **One run per trial.** Each trial is a separate run, joined with `vdanalysis/phase2/merge.py` `merge_parts`. A crash then loses at most one trial, and finished trials are never redone. Split runs reproduce single runs' strict scores 100% (W0, PLAN_PHASE2 section 2).
 3. **Separate results folder:** `results_confirm/`, not `results_v3/`.
 4. **Hardware.** The MiniCPM pair runs on Kaggle 2 x T4; the other 8 pairs on the laptop. Both models of a pair always run on the same machine.
+
+
+## 2026-12-02 - Confirmation round (plan-confirm-v1): operational fix to model downloads only
+
+Made after the tag plan-confirm-v1 and before any trial ran (results_confirm/ holds no trial; the runner stopped three times at the first download, curl exit 56, "Connection was reset", on an unstable connection). Changed: `scripts/confirm/fetch.py` (and the one call in `scripts/confirm/run_confirm.py` that passes a log function and the deadline).
+
+- **Retry with resume.** After a failed attempt curl continues the kept `.part` file. Waits grow 15 s, 30 s, ... up to 10 min and start again after any progress. It gives up after 2 hours of tries without progress, or at the plan's deadline. Every retry is logged to `results_confirm/events.jsonl` (kind `download_retry`).
+- **Pre-placed file.** A file already in the models folder (the plan's path, or `models/<file name>`) whose size and SHA-256 equal the plan's is used and nothing is downloaded. A file that does not match is deleted and never used.
+- **Download list.** `python -m scripts.confirm.fetch` prints link, file name, size and SHA-256 of every laptop-queue model (`--check` shows what is in place).
+- **No effect on trials or analysis.** The models, their SHA-256 values, conditions, seeds, prompts, scoring, thresholds and the analysis are unchanged; a model file is used only after its SHA-256 matches the plan, as before.
+
+## Confirmation round (plan-confirm-v1): run events
+
+Written by scripts/confirm/run_confirm.py; facts only.
+
+- 2026-12-01T20:16:19+00:00 (crash): download failed: qwen2.5-3b: download failed (curl exit 56); the partial file is kept for resuming
+- 2026-12-01T20:22:10+00:00 (crash): download failed: qwen2.5-3b: download failed (curl exit 56); the partial file is kept for resuming
+- 2026-12-02T02:55:07+00:00 (crash): download failed: qwen2.5-3b: download failed (curl exit 56); the partial file is kept for resuming
