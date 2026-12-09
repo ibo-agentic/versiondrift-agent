@@ -1029,6 +1029,19 @@ Made after the tag plan-confirm-v1 and before any trial ran (results_confirm/ ho
 - **Download list.** `python -m scripts.confirm.fetch` prints link, file name, size and SHA-256 of every laptop-queue model (`--check` shows what is in place).
 - **No effect on trials or analysis.** The models, their SHA-256 values, conditions, seeds, prompts, scoring, thresholds and the analysis are unchanged; a model file is used only after its SHA-256 matches the plan, as before.
 
+## 2026-12-09 - Confirmation round (plan-confirm-v1): stop date moved
+
+The stop date moved from 2026-12-10 23:59 IST to 2026-12-13 23:59 IST (2026-12-13T18:29:00+00:00).
+
+- Reason: the laptop is slower than planned (about 4.7 min per unit).
+- No results had been seen when this was decided; only progress lines were looked at.
+- Decided on 2026-12-09, before the old deadline.
+- The date will not be extended again.
+- Pairs not fully finished after the new date are reported as "not run" (PLAN_CONFIRM.md section 7).
+- Implementation: `configs/confirm/deadline_override.json`, read by `plan_confirm.effective_deadline`. The tagged plan, `configs/confirm/run_config.json` and `PLAN_DEADLINE_UTC` are unchanged.
+- plan_confirm.py and run_confirm.py changed only to read the logged override; the tagged commit 6bcdb09e is the original.
+- No models, conditions, seeds, prompts, scoring, thresholds or analysis changed.
+
 ## Confirmation round (plan-confirm-v1): run events
 
 Written by scripts/confirm/run_confirm.py; facts only.
@@ -1036,3 +1049,9 @@ Written by scripts/confirm/run_confirm.py; facts only.
 - 2026-12-01T20:16:19+00:00 (crash): download failed: qwen2.5-3b: download failed (curl exit 56); the partial file is kept for resuming
 - 2026-12-01T20:22:10+00:00 (crash): download failed: qwen2.5-3b: download failed (curl exit 56); the partial file is kept for resuming
 - 2026-12-02T02:55:07+00:00 (crash): download failed: qwen2.5-3b: download failed (curl exit 56); the partial file is kept for resuming
+- 2026-12-05T22:50:38+00:00 (resume): resumed with 97 finished trials kept; 1253 to do
+- 2026-12-07T20:08:42+00:00 (resume): resumed with 124 finished trials kept; 1226 to do
+- 2026-12-08T06:13:59+00:00 (resume): resumed with 135 finished trials kept; 1215 to do
+- 2026-12-08T16:18:19+00:00 (resume): resumed with 141 finished trials kept; 1209 to do
+- 2026-12-09T05:49:45+00:00 (resume): resumed with 200 finished trials kept; 1150 to do
+- 2026-12-09T06:10:30+00:00 (resume): resumed with 201 finished trials kept; 1149 to do

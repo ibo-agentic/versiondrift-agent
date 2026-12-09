@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import fetch
-from .plan_confirm import DEADLINE_UTC, PLAN_ID, REPO_ROOT, RESULTS, disk_plan, estimated_minutes, units
+from .plan_confirm import DEADLINE_LABEL, DEADLINE_UTC, PLAN_ID, REPO_ROOT, RESULTS, disk_plan, estimated_minutes, units
 from .run_unit import is_done
 
 DEV_HEADER = "## Confirmation round (plan-confirm-v1): run events"
@@ -79,7 +79,7 @@ def main(argv=None, root: Path = REPO_ROOT) -> int:
     q, done, todo = queue_status(root)
     est = sum(estimated_minutes(u) for u in todo) / 60
     print(f"{PLAN_ID}: laptop queue {len(q)} units, {len(done)} complete, {len(todo)} to do, about {est:.1f} h left; "
-          f"deadline {DEADLINE_UTC.isoformat()} (2026-12-10 23:59 IST)")
+          f"deadline {DEADLINE_UTC.isoformat()} ({DEADLINE_LABEL})")
     if a.dry_run:
         for step, model in disk_plan("laptop"):
             print(f"  {step:8s} {model}")

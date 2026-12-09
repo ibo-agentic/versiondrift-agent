@@ -273,7 +273,23 @@ def test_unit_config_equals_the_main_study_config_outside_trial_keys():
 
 def test_greedy_first_trial_and_deadline():
     assert P.trial_temps() == [0.0] + [0.7] * 9
-    assert P.DEADLINE_UTC.isoformat() == "2026-12-10T18:29:00+00:00"
+    assert P.PLAN_DEADLINE_UTC.isoformat() == "2026-12-10T18:29:00+00:00"      # the tagged plan's date, unchanged
+    assert P.DEADLINE_UTC.isoformat() == "2026-12-13T18:29:00+00:00"           # logged override, DEVIATIONS.md 2026-12-09
+    assert P.DEADLINE_LABEL == "2026-12-13 23:59 IST"
+
+
+def test_deadline_override_rules(tmp_path):
+    assert P.effective_deadline(tmp_path / "none.json") == (P.PLAN_DEADLINE_UTC, P.PLAN_DEADLINE_LABEL)
+    for bad in ("2026-12-10T18:29:00+00:00", "2026-12-09T18:29:00+00:00", "2026-12-13T18:29:00"):
+        f = tmp_path / "o.json"
+        f.write_text(json.dumps({"deadline_utc": bad, "deadline_local": "x"}), encoding="utf-8")
+        with pytest.raises(ValueError, match="later than the plan"):
+            P.effective_deadline(f)
+
+
+def test_not_run_rule_does_not_read_a_date():
+    src = (ROOT / "scripts" / "confirm" / "analyze_confirm.py").read_text(encoding="utf-8")
+    assert "DEADLINE" not in src and "datetime" not in src      # 'not run' = incomplete runs only, whatever the stop date
 
 
 def test_run_config_file_matches_the_plan():

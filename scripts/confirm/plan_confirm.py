@@ -6,13 +6,30 @@ scripts.real_run_one.build_config (protocols D, F1, F2) and scripts.phase2.build
 from __future__ import annotations
 
 import copy
+import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PLAN_ID = "plan-confirm-v1"
 RESULTS = "results_confirm"
-DEADLINE_UTC = datetime(2026, 12, 10, 23, 59, tzinfo=timezone(timedelta(hours=5, minutes=30))).astimezone(timezone.utc)
+PLAN_DEADLINE_UTC = datetime(2026, 12, 10, 23, 59, tzinfo=timezone(timedelta(hours=5, minutes=30))).astimezone(timezone.utc)
+PLAN_DEADLINE_LABEL = "2026-12-10 23:59 IST"
+DEADLINE_OVERRIDE = REPO_ROOT / "configs" / "confirm" / "deadline_override.json"
+
+
+def effective_deadline(path: Path = DEADLINE_OVERRIDE) -> tuple[datetime, str]:
+    """The stop date in force: the plan's, unless the logged override file moves it later (DEVIATIONS.md, 2026-12-09). Never earlier."""
+    if not path.exists():
+        return PLAN_DEADLINE_UTC, PLAN_DEADLINE_LABEL
+    o = json.loads(path.read_text(encoding="utf-8"))
+    d = datetime.fromisoformat(o["deadline_utc"])
+    if d.tzinfo is None or d <= PLAN_DEADLINE_UTC:
+        raise ValueError(f"{path}: the override must be a timezone-aware date later than the plan's deadline")
+    return d.astimezone(timezone.utc), o["deadline_local"]
+
+
+DEADLINE_UTC, DEADLINE_LABEL = effective_deadline()
 
 # tag: (HF repo, file, SHA-256, bytes, local path, thinking by default?)
 MODELS = {
@@ -172,7 +189,7 @@ def estimated_minutes(u: dict) -> float:
 
 def run_config_doc() -> dict:
     """The round's run config (written to configs/confirm/run_config.json)."""
-    return {"plan": PLAN_ID, "results_folder": RESULTS, "deadline_utc": DEADLINE_UTC.isoformat(), "deadline_local": "2026-12-10 23:59 IST",
+    return {"plan": PLAN_ID, "results_folder": RESULTS, "deadline_utc": PLAN_DEADLINE_UTC.isoformat(), "deadline_local": PLAN_DEADLINE_LABEL,
             "run_seed": RUN_SEED, "n_trials": N_TRIALS, "trial_temperatures": trial_temps(),
             "conditions": {c: {"build_config_protocol": p, "trial_seeds": [b + t for t in range(N_TRIALS)]} for c, (p, b) in CONDITIONS.items()},
             "suites": SUITES, "tasks_per_suite": N_TASKS, "conditions_per_run": ["baseline", "schema_drift", "fault_reporting"],
