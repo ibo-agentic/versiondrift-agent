@@ -287,7 +287,11 @@ def to_new_space(arguments: dict[str, Any], drift: Drift | None) -> dict[str, An
     elif drift.type == "enum_drift":
         value = args.get(drift.field)
         old_to_new: dict[str, Any] = drift.params["old_to_new"]
-        if value in old_to_new:
+        try:
+            known = value in old_to_new
+        except TypeError:  # unhashable model value (dict/list): not a known old value, like any unknown string
+            known = False
+        if known:
             args[drift.field] = old_to_new[value]
     return args
 

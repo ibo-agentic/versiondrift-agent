@@ -1042,6 +1042,25 @@ The stop date moved from 2026-12-10 23:59 IST to 2026-12-13 23:59 IST (2026-12-1
 - plan_confirm.py and run_confirm.py changed only to read the logged override; the tagged commit 6bcdb09e is the original.
 - No models, conditions, seeds, prompts, scoring, thresholds or analysis changed.
 
+## 2026-12-09 - Parser change: a non-string value is treated like an unknown string (upgradecanary/parsing.py, perturbations/schema_drift.py)
+
+- Reason: SmolLM2 wrote `status` as a nested object, and the unhashable dict crashed the runner at F1/smollm2-1.7b/synthetic/t04 (`TypeError: unhashable type: 'dict'`, parsing.py `status not in _FAULT_REPORT_STATUSES`).
+- Rule: a non-string `status` is treated like an unknown status string: the candidate is skipped (`continue`) and the scan goes on, exactly the branch an unknown string already took. The same rule applies to every model equally.
+- Same class of crash found by a scan and fixed the same way: `schema_drift.to_new_space`, enum_drift branch, `value in old_to_new` with an unhashable model value (dict or list). It is now treated like an unknown value: no mapping is applied, exactly what an unknown string already did.
+- No other place in `upgradecanary/` looks up a model value in a set or dict key (the other membership tests use lists or compare with `==`, or look up schema-side values).
+- No results had been seen when this was decided. Outputs that parsed before are unchanged: only outputs that used to raise are affected.
+- Checks: new tests (`tests/test_parser_non_string_values.py`: nested dict, list, number, None, bool and valid status strings); the full test suite; old-vs-new parser run on a fixed sample of saved main-study raw outputs (17,735 records from 300 run files in `results/` and `results_v3/`, seed 20261210): fault-report parse 5,405 of 5,405 identical, tool-call parse 12,330 of 12,330 identical, `to_new_space` 35,943 of 35,943 identical, no exception in either version. The sample never included `results_confirm/`.
+- This entry claims nothing about results.
+
+## 2026-12-09 - Confirmation round (plan-confirm-v1): laptop queue order changed
+
+The laptop queue now runs the thinking pairs (Prediction 1) first: qwen2.5-3b->qwen3-4b, smollm2-1.7b->smollm3-3b, qwen2.5-1.5b->qwen3-1.7b. Their models come first in plan order, with `qwen2.5-1.5b` moved up as the old model of the third pair. All other models follow in plan order. Order inside each model is unchanged, and both models of every pair stay on the laptop.
+
+- Reason: the laptop is slower than planned and a parser crash cost hours. Decided on 2026-12-09, before any result was seen.
+- Implementation: `configs/confirm/queue_override.json`, read by `plan_confirm.machine_models`. The tagged plan and `configs/confirm/run_config.json` are unchanged (`run_config_doc` keeps the planned order).
+- No models, conditions, seeds, prompts, scoring or analysis changed.
+- Pairs not fully finished at 2026-12-13 23:59 IST are reported "not run", as in the plan.
+
 ## Confirmation round (plan-confirm-v1): run events
 
 Written by scripts/confirm/run_confirm.py; facts only.
@@ -1055,3 +1074,11 @@ Written by scripts/confirm/run_confirm.py; facts only.
 - 2026-12-08T16:18:19+00:00 (resume): resumed with 141 finished trials kept; 1209 to do
 - 2026-12-09T05:49:45+00:00 (resume): resumed with 200 finished trials kept; 1150 to do
 - 2026-12-09T06:10:30+00:00 (resume): resumed with 201 finished trials kept; 1149 to do
+- 2026-12-09T15:02:34+00:00 (crash): F1/smollm2-1.7b/synthetic/t04 failed (exit 1); run stopped. Restart resumes from the saved trials.
+- 2026-12-09T15:06:14+00:00 (resume): resumed with 244 finished trials kept; 1106 to do
+- 2026-12-09T15:06:35+00:00 (crash): F1/smollm2-1.7b/synthetic/t04 failed (exit 1); run stopped. Restart resumes from the saved trials.
+- 2026-12-09T15:09:18+00:00 (resume): resumed with 244 finished trials kept; 1106 to do
+- 2026-12-09T15:09:43+00:00 (crash): F1/smollm2-1.7b/synthetic/t04 failed (exit 1); run stopped. Restart resumes from the saved trials.
+- 2026-12-09T17:59:07+00:00 (resume): resumed with 244 finished trials kept; 1106 to do
+- 2026-12-09T17:59:39+00:00 (crash): F1/smollm2-1.7b/synthetic/t04 failed (exit 1); run stopped. Restart resumes from the saved trials.
+- 2026-12-09T21:04:39+00:00 (resume): resumed with 244 finished trials kept; 1106 to do

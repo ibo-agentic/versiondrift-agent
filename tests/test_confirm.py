@@ -443,3 +443,30 @@ def test_download_list_has_every_laptop_model(capsys):
         repo, fname, sha, size, local, _ = P.MODELS[m]
         assert f"https://huggingface.co/{repo}/resolve/main/{fname}" in out and sha in out and str(size) in out
     assert "minicpm" not in out
+
+
+# ---------------------------------------------------------------- laptop queue order override (DEVIATIONS.md, 2026-12-09)
+def test_laptop_queue_runs_thinking_pair_models_first_and_keeps_inner_order():
+    planned = P.units("laptop", planned=True)
+    now = P.units("laptop")
+    assert [u["id"] for u in sorted(planned, key=lambda u: u["id"])] == [u["id"] for u in sorted(now, key=lambda u: u["id"])]
+    think_models = {m for _, o, w, k, mach in P.PAIRS if k == "thinking" and mach == "laptop" for m in (o, w)}
+    models_now = P.machine_models("laptop")
+    first_non = min(i for i, m in enumerate(models_now) if m not in think_models)
+    assert all(m in think_models for m in models_now[:first_non]) and set(models_now[:first_non]) == think_models
+    assert not any(m in think_models for m in models_now[first_non:])
+    for m in P.machine_models("laptop", planned=True):          # order inside each model is the plan's
+        assert [u["id"] for u in now if u["model"] == m] == [u["id"] for u in planned if u["model"] == m]
+    assert [m for m in P.machine_models("laptop") if m in think_models] == \
+        [m for m in P.machine_models("laptop", planned=True) if m in think_models]
+    assert P.machine_models("kaggle") == P.machine_models("kaggle", planned=True)
+
+
+def test_queue_override_must_list_exactly_the_laptop_models(tmp_path, monkeypatch):
+    bad = tmp_path / "q.json"
+    bad.write_text(json.dumps({"model_order": ["qwen2.5-3b"]}), encoding="utf-8")
+    monkeypatch.setattr(P, "QUEUE_OVERRIDE", bad)
+    with pytest.raises(ValueError, match="exactly the laptop models"):
+        P.machine_models("laptop")
+    assert P.machine_models("laptop", planned=True)[:2] == ["qwen2.5-3b", "qwen3-4b"]    # planned order ignores the file
+

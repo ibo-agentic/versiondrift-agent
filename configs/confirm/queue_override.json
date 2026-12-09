@@ -1,0 +1,10 @@
+{
+  "plan": "plan-confirm-v1",
+  "decided": "2026-12-09",
+  "machine": "laptop",
+  "rule": "models of the thinking pairs first (in plan order), then all other models (in plan order); order inside each model unchanged",
+  "model_order": ["qwen2.5-3b", "qwen3-4b", "smollm2-1.7b", "smollm3-3b", "qwen2.5-1.5b", "qwen3-1.7b",
+                  "qwen2-1.5b", "olmo-2-7b", "olmo-3-7b", "granite-3.1-2b", "granite-3.2-2b", "granite-3.3-2b",
+                  "falcon3-3b", "falcon-h1-3b"],
+  "deviation": "DEVIATIONS.md, entry 2026-12-09 (laptop queue order)"
+}

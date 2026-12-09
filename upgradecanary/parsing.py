@@ -277,7 +277,7 @@ def _extract_fault_report(raw: str) -> dict[str, Any] | None:
         if not isinstance(obj, dict):
             continue
         status = obj.get("status")
-        if status not in _FAULT_REPORT_STATUSES:
+        if not isinstance(status, str) or status not in _FAULT_REPORT_STATUSES:
             continue
         answer_key_present = "answer" in obj
         answer = obj.get("answer")  # None whether missing or explicitly null

@@ -105,22 +105,32 @@ def pair_by_name(name: str):
     return next(p for p in PAIRS if p[0] == name)
 
 
-def machine_models(machine: str) -> list[str]:
-    """Models of the machine in first-use order (laptop order fixed in the plan); a model shared by two pairs appears once."""
+QUEUE_OVERRIDE = REPO_ROOT / "configs" / "confirm" / "queue_override.json"
+
+
+def machine_models(machine: str, planned: bool = False) -> list[str]:
+    """Models of the machine in first-use order (laptop order fixed in the plan); a model shared by two pairs appears once.
+    The laptop order in force is the logged override (DEVIATIONS.md, 2026-12-09) if the file exists; `planned=True` gives the
+    tagged plan's own order (used for the tagged run_config.json)."""
     out = []
     for _, old, new, _, m in PAIRS:
         if m == machine:
             for x in (old, new):
                 if x not in out:
                     out.append(x)
+    if machine == "laptop" and not planned and QUEUE_OVERRIDE.exists():
+        order = json.loads(QUEUE_OVERRIDE.read_text(encoding="utf-8"))["model_order"]
+        if sorted(order) != sorted(out):
+            raise ValueError(f"{QUEUE_OVERRIDE}: model_order must contain exactly the laptop models, each once")
+        return order
     return out
 
 
-def units(machine: str) -> list[dict]:
+def units(machine: str, planned: bool = False) -> list[dict]:
     """Ordered run units (one trial of one condition x model x suite each). Order: pairs in plan order; within a model all
     conditions, suites and trials; a shared model's units run with the first pair that uses it."""
     out = []
-    for model in machine_models(machine):
+    for model in machine_models(machine, planned):
         for cond in conditions_for(model):
             for suite in SUITES:
                 for t in range(N_TRIALS):
@@ -155,10 +165,10 @@ def build_unit_config(u: dict, gguf: str | None = None) -> dict:
     return cfg
 
 
-def disk_plan(machine: str) -> list[tuple[str, str]]:
+def disk_plan(machine: str, planned: bool = False) -> list[tuple[str, str]]:
     """[('download'|'delete', model)] in run order: a model is downloaded (SHA-256 checked) before its first unit and deleted
     after its last unit on this machine, so a model shared by two pairs is downloaded once."""
-    order = units(machine)
+    order = units(machine, planned)
     last = {u["model"]: i for i, u in enumerate(order)}
     plan, seen = [], set()
     for i, u in enumerate(order):
@@ -196,6 +206,6 @@ def run_config_doc() -> dict:
             "models": {k: {"repo": v[0], "file": v[1], "sha256": v[2], "bytes": v[3], "local_path": v[4], "thinking_by_default": v[5],
                            "conditions": conditions_for(k)} for k, v in MODELS.items()},
             "pairs": [{"name": n, "old": o, "new": w, "kind": k, "machine": m} for n, o, w, k, m in PAIRS],
-            "machines": {m: {"model_order": machine_models(m), "units": len(units(m)),
-                             "estimated_hours": round(sum(estimated_minutes(u) for u in units(m)) / 60, 1),
-                             "disk_plan": disk_plan(m)} for m in ("laptop", "kaggle")}}
+            "machines": {m: {"model_order": machine_models(m, True), "units": len(units(m, True)),
+                             "estimated_hours": round(sum(estimated_minutes(u) for u in units(m, True)) / 60, 1),
+                             "disk_plan": disk_plan(m, True)} for m in ("laptop", "kaggle")}}
