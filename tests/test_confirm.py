@@ -274,8 +274,11 @@ def test_unit_config_equals_the_main_study_config_outside_trial_keys():
 def test_greedy_first_trial_and_deadline():
     assert P.trial_temps() == [0.0] + [0.7] * 9
     assert P.PLAN_DEADLINE_UTC.isoformat() == "2026-12-10T18:29:00+00:00"      # the tagged plan's date, unchanged
-    assert P.DEADLINE_UTC.isoformat() == "2026-12-13T18:29:00+00:00"           # logged override, DEVIATIONS.md 2026-12-09
-    assert P.DEADLINE_LABEL == "2026-12-13 23:59 IST"
+    assert P.DEADLINE_UTC.isoformat() == "2026-12-16T18:29:00+00:00"           # logged override, DEVIATIONS.md 2026-12-09 and 2026-12-11
+    assert P.DEADLINE_LABEL == "2026-12-16 23:59 IST"
+    o = json.loads(P.DEADLINE_OVERRIDE.read_text(encoding="utf-8"))
+    assert o["original_deadline_local"] == "2026-12-10 23:59 IST" and o["previous_override"] == "2026-12-13 23:59 IST"
+    assert o["extended_again"] is True and o["decided"] == "2026-12-11"
 
 
 def test_deadline_override_rules(tmp_path):

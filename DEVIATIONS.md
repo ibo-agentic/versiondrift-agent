@@ -1061,6 +1061,21 @@ The laptop queue now runs the thinking pairs (Prediction 1) first: qwen2.5-3b->q
 - No models, conditions, seeds, prompts, scoring or analysis changed.
 - Pairs not fully finished at 2026-12-13 23:59 IST are reported "not run", as in the plan.
 
+## 2026-12-11 — Confirmation round (plan-confirm-v1): stop date moved a second time
+
+Stop date moved a second time, from 2026-12-13 23:59 IST to 2026-12-16 23:59 IST. This breaks the statement in the 2026-12-09 entry that the date would not be extended again; we say so openly. Reason: measured laptop speed on thinking models is about 2.5x slower than planned (about 26 min per unit on smollm3-3b), so the planned thinking pairs could not finish by 2026-12-13. No results had been seen; only progress lines and unit counts were looked at. Decided on 2026-12-11, before the previous deadline. This is final: there will be no further extension. Pairs not fully finished at 2026-12-16 23:59 IST are reported as 'not run', as in PLAN_CONFIRM.md. No models, conditions, seeds, prompts, scoring, thresholds or analysis changed.
+
+## 2026-12-14 — Confirmation round (plan-confirm-v1): the MiniCPM pair runs on Kaggle in up to 5 parallel shards
+
+The MiniCPM pair (minicpm4-8b -> minicpm4.1-8b) runs on Kaggle as planned, split into up to 5 parallel shards on separate people's Kaggle accounts. Every account uses both T4 GPUs of its session; all GPUs are T4. Both models of the pair run only on Kaggle T4, nothing of this pair runs on the laptop.
+
+- **Reason:** one account's Kaggle sessions cannot finish the 210 units before the stop date. The estimate for the pair is about 117 T4 GPU-hours (laptop timings of similar units x 1.6, the T4 factor measured in Phase 2; the MiniCPM4.1 thinking part is a guess, +-25%). One account runs one 12-hour session at a time and has a weekly GPU quota that is not verified.
+- **What changed:** only who runs which unit. `scripts/confirm/shards.py` splits the 210 units of `plan_confirm.units("kaggle")` over N shards (default 5) and 2 GPU lanes per shard, balanced by fixed planning weights (minutes per unit per model and condition, written into the file). Each unit is in exactly one lane. `scripts/confirm/kaggle_lane.py` runs a lane (`--shards N --shard K --gpu G`); `scripts/confirm/import_kaggle.py` accepts several shard exports at once and refuses a unit that is complete twice, a unit of another plan or machine, a checksum mismatch, or a status naming another unit. `kaggle/confirm/make_confirm_notebook.py` and the notebook take the shard number and check the stop date.
+- **Unchanged:** every unit is built by the same `plan_confirm` and `run_unit` code, so unit ids, seeds, temperatures, prompts, settings, conditions, scoring, thresholds and analysis are identical whichever shard a unit lands in. The tagged plan and `configs/confirm/run_config.json` are untouched. The Kaggle environment is the main study's (Python 3.12.12, llama-cpp-python 0.3.35).
+- **Code source:** the Kaggle code comes from commit `<FILL IN: hash of the commit the kaggle_repo.zip is built from; it is in REPO_COMMIT.txt inside the zip and in every Kaggle run_manifest.json>`, not from the plan tag `plan-confirm-v1`, because it needs the stop-date override (2026-12-16) and the parser fix (2026-12-09 entry), which the tagged commit lacks. The notebook stops if its code does not carry the stop date 2026-12-16T18:29:00+00:00.
+- **Timing of the decision:** decided on 2026-12-14, before any result of this pair was seen and before any analysis was run.
+- **Stop date unchanged:** 2026-12-16 23:59 IST. No unit starts after it. Any shard not finished at 2026-12-16 23:59 IST leaves the pair "not run", as in PLAN_CONFIRM.md.
+
 ## Confirmation round (plan-confirm-v1): run events
 
 Written by scripts/confirm/run_confirm.py; facts only.
@@ -1082,3 +1097,17 @@ Written by scripts/confirm/run_confirm.py; facts only.
 - 2026-12-09T17:59:07+00:00 (resume): resumed with 244 finished trials kept; 1106 to do
 - 2026-12-09T17:59:39+00:00 (crash): F1/smollm2-1.7b/synthetic/t04 failed (exit 1); run stopped. Restart resumes from the saved trials.
 - 2026-12-09T21:04:39+00:00 (resume): resumed with 244 finished trials kept; 1106 to do
+- 2026-12-10T03:43:15+00:00 (resume): resumed with 304 finished trials kept; 1046 to do
+- 2026-12-10T07:18:40+00:00 (resume): resumed with 310 finished trials kept; 1040 to do
+- 2026-12-10T16:18:49+00:00 (resume): resumed with 327 finished trials kept; 1023 to do
+- 2026-12-11T02:10:37+00:00 (resume): resumed with 350 finished trials kept; 1000 to do
+- 2026-12-11T03:04:35+00:00 (resume): resumed with 350 finished trials kept; 1000 to do
+- 2026-12-11T21:22:22+00:00 (crash): download failed: qwen2.5-1.5b: download failed (curl exit 60) and no progress for 116 min; the partial file (0.00 of 1.12 GB) is kept; start again, or copy the file in by hand
+- 2026-12-12T01:19:58+00:00 (resume): resumed with 420 finished trials kept; 930 to do
+- 2026-12-12T22:39:03+00:00 (crash): download failed: olmo-3-7b: download failed (curl exit 60) and no progress for 116 min; the partial file (0.00 of 4.47 GB) is kept; start again, or copy the file in by hand
+- 2026-12-13T00:39:20+00:00 (resume): resumed with 810 finished trials kept; 540 to do
+- 2026-12-13T07:21:44+00:00 (resume): resumed with 900 finished trials kept; 450 to do
+- 2026-12-13T11:24:01+00:00 (resume): resumed with 965 finished trials kept; 385 to do
+- 2026-12-13T20:16:18+00:00 (resume): resumed with 1098 finished trials kept; 252 to do
+- 2026-12-14T05:22:53+00:00 (crash): F1/falcon-h1-3b/bfcl_multiple/t03 failed (exit 3221226505); run stopped. Restart resumes from the saved trials.
+- 2026-12-14T06:50:58+00:00 (resume): resumed with 1313 finished trials kept; 37 to do
