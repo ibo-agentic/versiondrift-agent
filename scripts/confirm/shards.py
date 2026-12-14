@@ -1,6 +1,6 @@
 """Shard plan for the MiniCPM pair on Kaggle (DEVIATIONS.md, 2026-12-14): the 210 Kaggle units split over N parallel shards.
 
-    python -m scripts.confirm.shards [--shards 5]        # prints the expected hours per shard; changes nothing
+    python -m scripts.confirm.shards [--shards 8]        # prints the expected hours per shard; changes nothing
 
 Rules
 - The units are exactly those of `plan_confirm.units("kaggle")`, taken unchanged (same ids, seeds, temperatures, prompts, settings).
@@ -19,8 +19,9 @@ import argparse
 
 from .plan_confirm import units
 
-DEFAULT_SHARDS = 5
+DEFAULT_SHARDS = 8       # DEVIATIONS.md 2026-12-14 (second entry): 4 accounts x 2 concurrent sessions; first plan was 5
 GPUS_PER_SHARD = 2
+SESSION_BUDGET_H = 11.0  # a Kaggle session starts no new unit after this (kaggle/confirm notebook)
 T4_FACTOR = 1.6          # Kaggle T4 minutes = laptop minutes x 1.6 per GPU (measured in Phase 2, PLANNING_confirm_round.md)
 
 WEIGHT_MIN = {
@@ -96,8 +97,11 @@ def main(argv=None) -> int:
         print(f"{r['shard']:>5}  {r['units'][0]:>3}+{r['units'][1]:<3} = {sum(r['units']):>3}      {r['thinking_units']:>3}"
               f"              {r['t4_hours_per_gpu'][0]:>6.1f}      {r['t4_hours_per_gpu'][1]:>6.1f}     {r['wall_hours']:>6.1f}")
     tot = sum(r["gpu_hours"] for r in rows)
-    print(f"\nall shards: {tot:.0f} T4 GPU-hours; the slowest shard needs about {max(r['wall_hours'] for r in rows):.1f} h of wall clock"
-          f" (one session stops starting new units after 11 h, so most shards need a second, short session)")
+    slow = max(r["wall_hours"] for r in rows)
+    print(f"\nall shards: {tot:.0f} T4 GPU-hours; the slowest shard needs about {slow:.1f} h of wall clock "
+          f"({slow * 0.75:.1f} to {slow * 1.25:.1f} h with +-25%). A session starts no new unit after {SESSION_BUDGET_H:.0f} h: "
+          + ("every shard fits in one session even at +25%." if slow * 1.25 <= SESSION_BUDGET_H
+             else "some shards may need a second, short session."))
     return 0
 
 

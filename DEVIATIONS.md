@@ -1076,6 +1076,17 @@ The MiniCPM pair (minicpm4-8b -> minicpm4.1-8b) runs on Kaggle as planned, split
 - **Timing of the decision:** decided on 2026-12-14, before any result of this pair was seen and before any analysis was run.
 - **Stop date unchanged:** 2026-12-16 23:59 IST. No unit starts after it. Any shard not finished at 2026-12-16 23:59 IST leaves the pair "not run", as in PLAN_CONFIRM.md.
 
+## 2026-12-14 — Confirmation round (plan-confirm-v1): MiniCPM shard count changed from 5 to 8, before any shard started
+
+This adds to the entry above (up to 5 parallel shards), which stays as committed. The shard count is now **8**, run by 4 people on 4 separate Kaggle accounts, each account running 2 sessions at the same time (person 1: shards 1 and 2, person 2: 3 and 4, person 3: 5 and 6, person 4: 7 and 8). Each session is one shard and uses both T4 GPUs of its session. All GPUs are T4.
+
+- **Changed:** the number of shards only (`DEFAULT_SHARDS` in `scripts/confirm/shards.py`, `SHARD_N = 8` in the notebook, the helper guide). The split is still a fixed function of the plan and of the planning weights in `shards.py`, balanced by planned hours: 117 T4 GPU-hours in all, about 7.3 h per GPU lane (5.5 to 9.2 h at +-25%), so each shard fits in one session that starts no new unit after 11 h.
+- **Reason:** with 4 accounts working in parallel, 2 concurrent sessions per account finish the pair well inside the stop date. No shard had started when the count changed, and no result of this pair had been seen.
+- **Code source:** the Kaggle code is the commit named in `REPO_COMMIT.txt` inside the Kaggle code zip (and in every Kaggle run_manifest.json). It replaces the placeholder in the entry above, which could not name its own commit.
+- **Unchanged:** every unit is still built by the same `plan_confirm` and `run_unit` code, so unit ids, seeds, temperatures, prompts, settings, conditions, scoring, thresholds and analysis are identical whichever shard a unit lands in. Both models of the pair run only on Kaggle T4. The tagged plan and `configs/confirm/run_config.json` are untouched.
+- **Decided on 2026-12-14**, before any result of this pair was seen and before any analysis was run.
+- **Stop date unchanged:** 2026-12-16 23:59 IST. No unit starts after it. Any shard not finished at 2026-12-16 23:59 IST leaves the pair "not run", as in PLAN_CONFIRM.md.
+
 ## Confirmation round (plan-confirm-v1): run events
 
 Written by scripts/confirm/run_confirm.py; facts only.

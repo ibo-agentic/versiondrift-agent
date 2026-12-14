@@ -7,7 +7,7 @@ Two ways to pick the units (exactly one):
         --export /kaggle/working/export --stop-epoch <unix time>
 
     # (b) sharded (DEVIATIONS.md 2026-12-14): shard K of N, one lane per GPU (see scripts/confirm/shards.py)
-    python -m scripts.confirm.kaggle_lane --shards 5 --shard 3 --gpu 0 --models-dir /kaggle/temp/models \
+    python -m scripts.confirm.kaggle_lane --shards 8 --shard 3 --gpu 0 --models-dir /kaggle/temp/models \
         --export /kaggle/working/export --stop-epoch <unix time>
 
 - The GGUF is downloaded from the plan's repo and checked against the plan's SHA-256 (scripts.confirm.fetch); never loaded otherwise.
