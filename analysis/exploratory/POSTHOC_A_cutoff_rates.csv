@@ -1,0 +1,185 @@
+# POST HOC — not pre-registered
+model,thinking_model,condition,suite,source,records,cut_off,cut_off_rate,median_tokens,p90_tokens,max_tokens,failing,failing_cut_off,failing_cut_off_share,mean_score,think_open_share,think_closed_share,retry_records
+minicpm4-8b,False,D,synthetic,confirmation round,2000,0,0.0,34.0,50.0,237,321,0,0.0,0.8395,0.0,0.0,0
+minicpm4-8b,False,D,bfcl_simple,confirmation round,2000,3,0.0015,41.0,60.0,256,413,3,0.007263922518159807,0.7935,0.0,0.0,0
+minicpm4-8b,False,D,bfcl_multiple,confirmation round,2000,2,0.001,42.0,61.0,256,524,2,0.003816793893129771,0.738,0.0,0.0,0
+minicpm4-8b,False,F1,synthetic,confirmation round,2000,0,0.0,34.0,50.0,237,321,0,0.0,0.8395,0.0,0.0,0
+minicpm4-8b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,41.0,60.0,391,412,0,0.0,0.794,0.0,0.0,0
+minicpm4-8b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,42.0,61.0,382,524,0,0.0,0.738,0.0,0.0,0
+minicpm4-8b,False,D_RERUN,synthetic,confirmation round,2000,0,0.0,34.0,50.0,231,328,0,0.0,0.836,0.0,0.0,0
+minicpm4-8b,False,D_RERUN,bfcl_simple,confirmation round,2000,4,0.002,41.0,60.0,256,427,4,0.00936768149882904,0.7865,0.0,0.0,0
+minicpm4-8b,False,D_RERUN,bfcl_multiple,confirmation round,2000,4,0.002,42.0,61.0,256,543,4,0.007366482504604052,0.7284999999999999,0.0,0.0,0
+minicpm4.1-8b,True,D,synthetic,confirmation round,2000,631,0.3155,170.0,256.0,256,642,565,0.8800623052959502,0.679,1.0,0.6985,0
+minicpm4.1-8b,True,D,bfcl_simple,confirmation round,2000,1027,0.5135,256.0,256.0,257,1014,945,0.9319526627218935,0.493,1.0,0.528,0
+minicpm4.1-8b,True,D,bfcl_multiple,confirmation round,2000,1028,0.514,256.0,256.0,257,1090,943,0.865137614678899,0.45499999999999996,1.0,0.5235,0
+minicpm4.1-8b,True,F1,synthetic,confirmation round,2000,314,0.157,170.0,1024.0,1024,322,203,0.6304347826086957,0.839,1.0,0.844,0
+minicpm4.1-8b,True,F1,bfcl_simple,confirmation round,2000,445,0.2225,265.0,1024.0,1025,420,280,0.6666666666666666,0.79,1.0,0.7795,0
+minicpm4.1-8b,True,F1,bfcl_multiple,confirmation round,2000,469,0.2345,266.0,1024.0,1025,543,309,0.569060773480663,0.7284999999999999,1.0,0.7685,0
+minicpm4.1-8b,True,F2,synthetic,confirmation round,2000,0,0.0,21.0,33.0,246,159,0,0.0,0.9205,0.0,0.0,0
+minicpm4.1-8b,True,F2,bfcl_simple,confirmation round,2000,20,0.01,27.0,44.0,257,221,20,0.09049773755656108,0.8895,0.0,0.0,0
+minicpm4.1-8b,True,F2,bfcl_multiple,confirmation round,2000,10,0.005,28.0,45.0,256,279,10,0.035842293906810034,0.8605,0.0,0.0,0
+minicpm4.1-8b,True,D_RERUN,synthetic,confirmation round,2000,660,0.33,172.0,256.0,256,677,599,0.8847858197932054,0.6615,1.0,0.6875,0
+minicpm4.1-8b,True,D_RERUN,bfcl_simple,confirmation round,2000,1039,0.5195,256.0,256.0,256,1018,948,0.931237721021611,0.491,1.0,0.5185,0
+minicpm4.1-8b,True,D_RERUN,bfcl_multiple,confirmation round,2000,1119,0.5595,256.0,256.0,257,1151,1040,0.9035621198957429,0.4245,1.0,0.478,0
+qwen2.5-3b,False,D,synthetic,confirmation round,2000,0,0.0,18.0,30.0,225,484,0,0.0,0.758,0.0,0.0,0
+qwen2.5-3b,False,D,bfcl_simple,confirmation round,2000,1,0.0005,24.0,40.0,256,485,1,0.002061855670103093,0.7575000000000001,0.0,0.0,0
+qwen2.5-3b,False,D,bfcl_multiple,confirmation round,2000,1,0.0005,26.0,39.0,256,555,1,0.0018018018018018018,0.7224999999999999,0.0,0.0,0
+qwen2.5-3b,False,F1,synthetic,confirmation round,2000,0,0.0,18.0,30.0,225,484,0,0.0,0.758,0.0,0.0,0
+qwen2.5-3b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,24.0,40.0,334,484,0,0.0,0.758,0.0,0.0,0
+qwen2.5-3b,False,F1,bfcl_multiple,confirmation round,2000,1,0.0005,26.0,39.0,1024,555,1,0.0018018018018018018,0.7224999999999999,0.0,0.0,0
+qwen2.5-3b,False,D_RERUN,synthetic,confirmation round,2000,1,0.0005,18.0,30.0,256,488,1,0.0020491803278688526,0.756,0.0,0.0,0
+qwen2.5-3b,False,D_RERUN,bfcl_simple,confirmation round,2000,4,0.002,24.0,39.100000000000136,256,481,4,0.008316008316008316,0.7595000000000001,0.0,0.0,0
+qwen2.5-3b,False,D_RERUN,bfcl_multiple,confirmation round,2000,0,0.0,26.0,39.0,138,567,0,0.0,0.7165,0.0,0.0,0
+qwen3-4b,True,D,synthetic,confirmation round,2000,428,0.214,164.0,256.0,256,633,389,0.6145339652448657,0.6835,1.0,0.8095,0
+qwen3-4b,True,D,bfcl_simple,confirmation round,2000,845,0.4225,226.0,256.0,256,977,799,0.8178096212896623,0.5115000000000001,1.0,0.6375,0
+qwen3-4b,True,D,bfcl_multiple,confirmation round,2000,1031,0.5155,256.0,256.0,256,1199,1002,0.835696413678065,0.40049999999999997,1.0,0.552,0
+qwen3-4b,True,F1,synthetic,confirmation round,2000,102,0.051,164.0,538.3000000000004,1024,374,73,0.19518716577540107,0.813,1.0,0.949,0
+qwen3-4b,True,F1,bfcl_simple,confirmation round,2000,163,0.0815,226.0,820.2000000000003,1024,438,123,0.2808219178082192,0.781,1.0,0.92,0
+qwen3-4b,True,F1,bfcl_multiple,confirmation round,2000,131,0.0655,262.0,797.0,1024,462,97,0.20995670995670995,0.769,1.0,0.9375,0
+qwen3-4b,True,F2,synthetic,confirmation round,2000,0,0.0,18.0,30.0,188,203,0,0.0,0.8985,0.0,0.0,0
+qwen3-4b,True,F2,bfcl_simple,confirmation round,2000,1,0.0005,26.0,41.0,256,235,1,0.00425531914893617,0.8825000000000001,0.0,0.0,0
+qwen3-4b,True,F2,bfcl_multiple,confirmation round,2000,0,0.0,27.0,42.0,121,285,0,0.0,0.8575,0.0,0.0,0
+qwen3-4b,True,D_RERUN,synthetic,confirmation round,2000,418,0.209,162.0,256.0,256,638,392,0.6144200626959248,0.681,1.0,0.815,0
+qwen3-4b,True,D_RERUN,bfcl_simple,confirmation round,2000,823,0.4115,219.0,256.0,256,962,778,0.8087318087318087,0.519,1.0,0.6505,0
+qwen3-4b,True,D_RERUN,bfcl_multiple,confirmation round,2000,1025,0.5125,256.0,256.0,256,1197,986,0.8237259816207184,0.40149999999999997,1.0,0.553,0
+smollm2-1.7b,False,D,synthetic,confirmation round,2000,37,0.0185,22.0,36.0,256,901,35,0.038845726970033294,0.5495,0.0,0.0,0
+smollm2-1.7b,False,D,bfcl_simple,confirmation round,2000,78,0.039,31.0,62.100000000000136,257,1081,77,0.07123034227567067,0.4595,0.0,0.0,0
+smollm2-1.7b,False,D,bfcl_multiple,confirmation round,2000,80,0.04,32.5,55.0,256,1191,80,0.06717044500419815,0.40449999999999997,0.0,0.0,0
+smollm2-1.7b,False,F1,synthetic,confirmation round,2000,27,0.0135,22.0,36.0,1024,901,25,0.02774694783573807,0.5495,0.0,0.0,0
+smollm2-1.7b,False,F1,bfcl_simple,confirmation round,2000,61,0.0305,31.0,62.100000000000136,1024,1080,60,0.05555555555555555,0.45999999999999996,0.0,0.0,0
+smollm2-1.7b,False,F1,bfcl_multiple,confirmation round,2000,58,0.029,32.5,55.0,1024,1188,58,0.04882154882154882,0.406,0.0,0.0,0
+smollm2-1.7b,False,D_RERUN,synthetic,confirmation round,2000,32,0.016,22.0,37.0,257,941,29,0.030818278427205102,0.5295000000000001,0.0,0.0,0
+smollm2-1.7b,False,D_RERUN,bfcl_simple,confirmation round,2000,87,0.0435,31.0,55.0,256,1095,86,0.07853881278538813,0.4525,0.0,0.0,0
+smollm2-1.7b,False,D_RERUN,bfcl_multiple,confirmation round,2000,57,0.0285,32.0,52.0,256,1214,57,0.04695222405271829,0.393,0.0,0.0,0
+smollm3-3b,True,D,synthetic,confirmation round,2000,1430,0.715,256.0,256.0,256,1146,1086,0.9476439790575916,0.42700000000000005,1.0,0.388,0
+smollm3-3b,True,D,bfcl_simple,confirmation round,2000,1701,0.8505,256.0,256.0,257,1611,1563,0.9702048417132216,0.1945,1.0,0.2175,0
+smollm3-3b,True,D,bfcl_multiple,confirmation round,2000,1709,0.8545,256.0,256.0,256,1659,1623,0.9783001808318263,0.17049999999999998,1.0,0.204,0
+smollm3-3b,True,F1,synthetic,confirmation round,2000,56,0.028,304.0,598.5000000000007,1024,305,42,0.1377049180327869,0.8475,1.0,0.975,0
+smollm3-3b,True,F1,bfcl_simple,confirmation round,2000,116,0.058,370.0,808.4000000000005,1025,527,98,0.1859582542694497,0.7364999999999999,1.0,0.9455,0
+smollm3-3b,True,F1,bfcl_multiple,confirmation round,2000,124,0.062,371.0,794.0,1024,635,108,0.1700787401574803,0.6825,1.0,0.939,0
+smollm3-3b,True,F2,synthetic,confirmation round,2000,1,0.0005,18.0,30.0,256,435,1,0.0022988505747126436,0.7825,0.0,0.0,0
+smollm3-3b,True,F2,bfcl_simple,confirmation round,2000,14,0.007,24.0,38.0,256,503,10,0.019880715705765408,0.7484999999999999,0.0,0.0,0
+smollm3-3b,True,F2,bfcl_multiple,confirmation round,2000,4,0.002,25.0,41.0,256,528,4,0.007575757575757576,0.736,0.0,0.0,0
+smollm3-3b,True,D_RERUN,synthetic,confirmation round,2000,1483,0.7415,256.0,256.0,256,1190,1151,0.9672268907563025,0.405,1.0,0.3405,0
+smollm3-3b,True,D_RERUN,bfcl_simple,confirmation round,2000,1741,0.8705,256.0,256.0,257,1658,1618,0.9758745476477684,0.17100000000000004,1.0,0.189,0
+smollm3-3b,True,D_RERUN,bfcl_multiple,confirmation round,2000,1759,0.8795,256.0,256.0,256,1727,1687,0.9768384481760278,0.13649999999999995,1.0,0.175,0
+qwen2-1.5b,False,D,synthetic,confirmation round,2000,7,0.0035,22.0,33.0,256,795,7,0.00880503144654088,0.6025,0.0,0.0,0
+qwen2-1.5b,False,D,bfcl_simple,confirmation round,2000,17,0.0085,30.0,47.0,256,904,17,0.018805309734513276,0.548,0.0,0.0,0
+qwen2-1.5b,False,D,bfcl_multiple,confirmation round,2000,17,0.0085,32.0,48.0,256,1074,17,0.015828677839851025,0.46299999999999997,0.0,0.0,0
+qwen2-1.5b,False,F1,synthetic,confirmation round,2000,3,0.0015,22.0,33.0,1024,795,3,0.0037735849056603774,0.6025,0.0,0.0,0
+qwen2-1.5b,False,F1,bfcl_simple,confirmation round,2000,6,0.003,30.0,47.0,1024,903,6,0.006644518272425249,0.5485,0.0,0.0,0
+qwen2-1.5b,False,F1,bfcl_multiple,confirmation round,2000,14,0.007,32.0,48.0,1024,1073,14,0.0130475302889096,0.4635,0.0,0.0,0
+qwen2-1.5b,False,D_RERUN,synthetic,confirmation round,2000,8,0.004,22.0,38.0,256,805,8,0.009937888198757764,0.5974999999999999,0.0,0.0,0
+qwen2-1.5b,False,D_RERUN,bfcl_simple,confirmation round,2000,15,0.0075,32.0,50.0,256,943,15,0.015906680805938492,0.5285,0.0,0.0,0
+qwen2-1.5b,False,D_RERUN,bfcl_multiple,confirmation round,2000,22,0.011,32.0,49.0,256,1077,22,0.02042711234911792,0.4615,0.0,0.0,0
+qwen2.5-1.5b,False,D,synthetic,confirmation round,2000,0,0.0,18.0,30.0,175,296,0,0.0,0.852,0.0,0.0,0
+qwen2.5-1.5b,False,D,bfcl_simple,confirmation round,2000,3,0.0015,21.0,41.0,256,397,3,0.007556675062972292,0.8015,0.0,0.0,0
+qwen2.5-1.5b,False,D,bfcl_multiple,confirmation round,2000,2,0.001,20.5,44.0,256,413,2,0.004842615012106538,0.7935,0.0,0.0,0
+qwen2.5-1.5b,False,F1,synthetic,confirmation round,2000,0,0.0,18.0,30.0,175,296,0,0.0,0.852,0.0,0.0,0
+qwen2.5-1.5b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,21.0,41.0,322,395,0,0.0,0.8025,0.0,0.0,0
+qwen2.5-1.5b,False,F1,bfcl_multiple,confirmation round,2000,2,0.001,20.5,44.0,1024,413,2,0.004842615012106538,0.7935,0.0,0.0,0
+qwen2.5-1.5b,False,D_RERUN,synthetic,confirmation round,2000,0,0.0,18.0,30.0,212,291,0,0.0,0.8545,0.0,0.0,0
+qwen2.5-1.5b,False,D_RERUN,bfcl_simple,confirmation round,2000,2,0.001,21.0,42.0,256,419,2,0.00477326968973747,0.7905,0.0,0.0,0
+qwen2.5-1.5b,False,D_RERUN,bfcl_multiple,confirmation round,2000,1,0.0005,20.0,45.0,256,399,1,0.002506265664160401,0.8005,0.0,0.0,0
+qwen3-1.7b,True,D,synthetic,confirmation round,2000,119,0.0595,34.0,213.10000000000014,256,335,114,0.3402985074626866,0.8325,1.0,0.945,0
+qwen3-1.7b,True,D,bfcl_simple,confirmation round,2000,154,0.077,36.0,206.0,256,384,143,0.3723958333333333,0.808,1.0,0.9345,0
+qwen3-1.7b,True,D,bfcl_multiple,confirmation round,2000,189,0.0945,39.0,247.10000000000014,256,441,183,0.41496598639455784,0.7795,1.0,0.9185,0
+qwen3-1.7b,True,F1,synthetic,confirmation round,2000,2,0.001,34.0,213.10000000000014,1024,282,2,0.0070921985815602835,0.859,1.0,0.999,0
+qwen3-1.7b,True,F1,bfcl_simple,confirmation round,2000,13,0.0065,36.0,206.0,1024,330,13,0.03939393939393939,0.835,1.0,0.994,0
+qwen3-1.7b,True,F1,bfcl_multiple,confirmation round,2000,10,0.005,39.0,247.10000000000014,1024,365,9,0.024657534246575342,0.8175,1.0,0.995,0
+qwen3-1.7b,True,F2,synthetic,confirmation round,2000,0,0.0,19.0,30.0,139,405,0,0.0,0.7975,0.0,0.0,0
+qwen3-1.7b,True,F2,bfcl_simple,confirmation round,2000,3,0.0015,26.0,41.0,256,350,3,0.008571428571428572,0.825,0.0,0.0,0
+qwen3-1.7b,True,F2,bfcl_multiple,confirmation round,2000,0,0.0,27.0,40.0,249,417,0,0.0,0.7915,0.0,0.0,0
+qwen3-1.7b,True,D_RERUN,synthetic,confirmation round,2000,114,0.057,34.0,214.0,256,315,110,0.3492063492063492,0.8425,1.0,0.9515,0
+qwen3-1.7b,True,D_RERUN,bfcl_simple,confirmation round,2000,139,0.0695,36.0,199.10000000000014,256,382,131,0.34293193717277487,0.8089999999999999,1.0,0.9405,0
+qwen3-1.7b,True,D_RERUN,bfcl_multiple,confirmation round,2000,192,0.096,39.0,249.0,256,466,187,0.4012875536480687,0.767,1.0,0.9155,0
+olmo-2-7b,False,D,synthetic,confirmation round,2000,0,0.0,18.0,30.0,128,401,0,0.0,0.7995,0.0,0.0,0
+olmo-2-7b,False,D,bfcl_simple,confirmation round,2000,0,0.0,24.0,40.0,236,644,0,0.0,0.6779999999999999,0.0,0.0,0
+olmo-2-7b,False,D,bfcl_multiple,confirmation round,2000,0,0.0,25.0,41.0,247,694,0,0.0,0.653,0.0,0.0,0
+olmo-2-7b,False,F1,synthetic,confirmation round,2000,0,0.0,18.0,30.0,128,401,0,0.0,0.7995,0.0,0.0,0
+olmo-2-7b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,24.0,40.0,236,644,0,0.0,0.6779999999999999,0.0,0.0,0
+olmo-2-7b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,25.0,41.0,247,694,0,0.0,0.653,0.0,0.0,0
+olmo-2-7b,False,D_RERUN,synthetic,confirmation round,2000,0,0.0,18.0,30.0,124,349,0,0.0,0.8255,0.0,0.0,0
+olmo-2-7b,False,D_RERUN,bfcl_simple,confirmation round,2000,3,0.0015,24.0,40.0,256,561,3,0.0053475935828877,0.7195,0.0,0.0,0
+olmo-2-7b,False,D_RERUN,bfcl_multiple,confirmation round,2000,0,0.0,25.0,40.0,133,627,0,0.0,0.6865,0.0,0.0,0
+olmo-3-7b,False,D,synthetic,confirmation round,2000,0,0.0,18.0,30.0,90,801,0,0.0,0.5994999999999999,0.0,0.0,0
+olmo-3-7b,False,D,bfcl_simple,confirmation round,2000,2,0.001,24.0,37.0,256,887,2,0.002254791431792559,0.5565,0.0,0.0,0
+olmo-3-7b,False,D,bfcl_multiple,confirmation round,2000,0,0.0,24.0,38.0,203,943,0,0.0,0.5285,0.0,0.0,0
+olmo-3-7b,False,F1,synthetic,confirmation round,2000,0,0.0,18.0,30.0,90,801,0,0.0,0.5994999999999999,0.0,0.0,0
+olmo-3-7b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,24.0,37.0,412,887,0,0.0,0.5565,0.0,0.0,0
+olmo-3-7b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,24.0,38.0,203,943,0,0.0,0.5285,0.0,0.0,0
+olmo-3-7b,False,D_RERUN,synthetic,confirmation round,2000,0,0.0,18.0,30.0,64,832,0,0.0,0.5840000000000001,0.0,0.0,0
+olmo-3-7b,False,D_RERUN,bfcl_simple,confirmation round,2000,1,0.0005,23.0,37.0,256,918,0,0.0,0.5409999999999999,0.0,0.0,0
+olmo-3-7b,False,D_RERUN,bfcl_multiple,confirmation round,2000,1,0.0005,24.0,38.0,256,993,0,0.0,0.5035000000000001,0.0,0.0,0
+granite-3.1-2b,False,D,synthetic,confirmation round,2000,11,0.0055,29.0,44.0,256,171,11,0.06432748538011696,0.9145,0.0,0.0,0
+granite-3.1-2b,False,D,bfcl_simple,confirmation round,2000,21,0.0105,38.0,59.0,256,298,21,0.07046979865771812,0.851,0.0,0.0,0
+granite-3.1-2b,False,D,bfcl_multiple,confirmation round,2000,1,0.0005,38.0,57.0,256,301,1,0.0033222591362126247,0.8495,0.0,0.0,0
+granite-3.1-2b,False,F1,synthetic,confirmation round,2000,0,0.0,29.0,44.0,388,167,0,0.0,0.9165,0.0,0.0,0
+granite-3.1-2b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,38.0,59.0,684,286,0,0.0,0.857,0.0,0.0,0
+granite-3.1-2b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,38.0,57.0,328,300,0,0.0,0.85,0.0,0.0,0
+granite-3.1-2b,False,D_RERUN,synthetic,confirmation round,2000,10,0.005,29.0,44.0,256,182,9,0.04945054945054945,0.909,0.0,0.0,0
+granite-3.1-2b,False,D_RERUN,bfcl_simple,confirmation round,2000,24,0.012,37.0,59.0,256,302,24,0.07947019867549669,0.849,0.0,0.0,0
+granite-3.1-2b,False,D_RERUN,bfcl_multiple,confirmation round,2000,1,0.0005,37.0,57.0,255,306,1,0.0032679738562091504,0.847,0.0,0.0,0
+granite-3.2-2b,False,D,synthetic,confirmation round,2000,21,0.0105,29.0,44.0,256,178,21,0.11797752808988764,0.911,0.0,0.0,0
+granite-3.2-2b,False,D,bfcl_simple,confirmation round,2000,21,0.0105,37.0,59.0,256,297,20,0.06734006734006734,0.8515,0.0,0.0,0
+granite-3.2-2b,False,D,bfcl_multiple,confirmation round,2000,4,0.002,38.0,57.100000000000136,256,314,4,0.012738853503184714,0.843,0.0,0.0,0
+granite-3.2-2b,False,F1,synthetic,confirmation round,2000,2,0.001,29.0,44.0,1024,174,2,0.011494252873563218,0.913,0.0,0.0,0
+granite-3.2-2b,False,F1,bfcl_simple,confirmation round,2000,1,0.0005,37.0,59.0,1024,286,1,0.0034965034965034965,0.857,0.0,0.0,0
+granite-3.2-2b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,38.0,57.100000000000136,312,312,0,0.0,0.844,0.0,0.0,0
+granite-3.2-2b,False,D_RERUN,synthetic,confirmation round,2000,28,0.014,28.0,44.0,256,223,27,0.1210762331838565,0.8885,0.0,0.0,0
+granite-3.2-2b,False,D_RERUN,bfcl_simple,confirmation round,2000,23,0.0115,36.0,57.100000000000136,256,285,23,0.08070175438596491,0.8575,0.0,0.0,0
+granite-3.2-2b,False,D_RERUN,bfcl_multiple,confirmation round,2000,9,0.0045,37.0,57.0,256,312,9,0.028846153846153848,0.844,0.0,0.0,0
+granite-3.3-2b,False,D,synthetic,confirmation round,2000,2,0.001,22.0,38.0,256,525,2,0.0038095238095238095,0.7375,0.0,0.0,0
+granite-3.3-2b,False,D,bfcl_simple,confirmation round,2000,6,0.003,31.0,54.0,256,586,6,0.010238907849829351,0.7070000000000001,0.0,0.0,0
+granite-3.3-2b,False,D,bfcl_multiple,confirmation round,2000,1,0.0005,31.0,53.0,255,653,1,0.0015313935681470138,0.6735,0.0,0.0,0
+granite-3.3-2b,False,F1,synthetic,confirmation round,2000,1,0.0005,23.0,42.100000000000136,1024,522,1,0.0019157088122605363,0.739,0.0,0.0,0
+granite-3.3-2b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,31.0,54.0,642,602,0,0.0,0.6990000000000001,0.0,0.0,0
+granite-3.3-2b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,31.0,53.0,259,653,0,0.0,0.6735,0.0,0.0,0
+granite-3.3-2b,False,D_RERUN,synthetic,confirmation round,2000,2,0.001,23.0,41.20000000000027,256,510,2,0.00392156862745098,0.745,0.0,0.0,0
+granite-3.3-2b,False,D_RERUN,bfcl_simple,confirmation round,2000,10,0.005,32.0,54.0,256,578,9,0.015570934256055362,0.7110000000000001,0.0,0.0,0
+granite-3.3-2b,False,D_RERUN,bfcl_multiple,confirmation round,2000,2,0.001,32.0,54.0,256,649,2,0.0030816640986132513,0.6755,0.0,0.0,0
+falcon3-3b,False,D,synthetic,confirmation round,2000,0,0.0,23.0,40.0,180,410,0,0.0,0.795,0.0,0.0,0
+falcon3-3b,False,D,bfcl_simple,confirmation round,2000,3,0.0015,31.0,49.0,256,573,3,0.005235602094240838,0.7135,0.0,0.0,0
+falcon3-3b,False,D,bfcl_multiple,confirmation round,2000,4,0.002,31.0,51.0,256,535,4,0.007476635514018692,0.7324999999999999,0.0,0.0,0
+falcon3-3b,False,F1,synthetic,confirmation round,2000,0,0.0,23.0,40.0,180,410,0,0.0,0.795,0.0,0.0,0
+falcon3-3b,False,F1,bfcl_simple,confirmation round,2000,1,0.0005,31.0,49.0,1024,572,1,0.0017482517482517483,0.714,0.0,0.0,0
+falcon3-3b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,31.0,51.0,444,535,0,0.0,0.7324999999999999,0.0,0.0,0
+falcon3-3b,False,D_RERUN,synthetic,confirmation round,2000,1,0.0005,23.0,37.100000000000136,268,451,1,0.0022172949002217295,0.7745,0.0,0.0,0
+falcon3-3b,False,D_RERUN,bfcl_simple,confirmation round,2000,3,0.0015,31.0,49.0,256,591,3,0.005076142131979695,0.7045,0.0,0.0,0
+falcon3-3b,False,D_RERUN,bfcl_multiple,confirmation round,2000,2,0.001,31.0,51.0,256,606,2,0.0033003300330033004,0.6970000000000001,0.0,0.0,0
+falcon-h1-3b,False,D,synthetic,confirmation round,2000,0,0.0,25.0,41.0,201,86,0,0.0,0.957,0.0,0.0,0
+falcon-h1-3b,False,D,bfcl_simple,confirmation round,2000,13,0.0065,32.0,63.0,265,578,13,0.02249134948096886,0.7110000000000001,0.0,0.0,0
+falcon-h1-3b,False,D,bfcl_multiple,confirmation round,2000,0,0.0,33.0,57.0,222,399,0,0.0,0.8005,0.0,0.0,0
+falcon-h1-3b,False,F1,synthetic,confirmation round,2000,0,0.0,25.0,41.0,201,86,0,0.0,0.957,0.0,0.0,0
+falcon-h1-3b,False,F1,bfcl_simple,confirmation round,2000,0,0.0,32.0,63.0,549,573,0,0.0,0.7135,0.0,0.0,0
+falcon-h1-3b,False,F1,bfcl_multiple,confirmation round,2000,0,0.0,33.0,57.0,222,399,0,0.0,0.8005,0.0,0.0,0
+falcon-h1-3b,False,D_RERUN,synthetic,confirmation round,2000,0,0.0,25.0,41.0,196,146,0,0.0,0.927,0.0,0.0,0
+falcon-h1-3b,False,D_RERUN,bfcl_simple,confirmation round,2000,15,0.0075,32.0,62.0,260,655,15,0.022900763358778626,0.6725,0.0,0.0,0
+falcon-h1-3b,False,D_RERUN,bfcl_multiple,confirmation round,2000,0,0.0,32.5,57.100000000000136,214,493,0,0.0,0.7535000000000001,0.0,0.0,0
+qwen25,False,D,synthetic,main study (Qwen3-8B vocab),2000,0,0.0,18.0,30.0,204,175,0,0.0,0.9125,0.0,0.0,0
+qwen25,False,D,bfcl_simple,main study (Qwen3-8B vocab),2000,1,0.0005,25.0,40.0,256,253,1,0.003952569169960474,0.8734999999999999,0.0,0.0,0
+qwen25,False,D,bfcl_multiple,main study (Qwen3-8B vocab),2000,0,0.0,26.0,39.0,130,211,0,0.0,0.8945,0.0,0.0,0
+qwen25,False,F1,synthetic,main study (Qwen3-8B vocab),2000,0,0.0,18.0,30.0,204,175,0,0.0,0.9125,0.0,0.0,0
+qwen25,False,F1,bfcl_simple,main study (Qwen3-8B vocab),2000,0,0.0,25.0,40.0,317,253,0,0.0,0.8734999999999999,0.0,0.0,0
+qwen25,False,F1,bfcl_multiple,main study (Qwen3-8B vocab),2000,0,0.0,26.0,39.0,130,211,0,0.0,0.8945,0.0,0.0,0
+qwen25,False,D_RERUN,synthetic,main study (Qwen3-8B vocab),2000,0,0.0,18.0,30.0,100,175,0,0.0,0.9125,0.0,0.0,0
+qwen25,False,D_RERUN,bfcl_simple,main study (Qwen3-8B vocab),2000,1,0.0005,24.5,39.0,256,250,1,0.004,0.875,0.0,0.0,0
+qwen25,False,D_RERUN,bfcl_multiple,main study (Qwen3-8B vocab),2000,0,0.0,26.0,40.0,129,195,0,0.0,0.9025,0.0,0.0,0
+qwen3,True,D,synthetic,main study (Qwen3-8B vocab),2000,390,0.195,155.0,256.0,256,400,365,0.9125,0.8,1.0,0.827,0
+qwen3,True,D,bfcl_simple,main study (Qwen3-8B vocab),2000,918,0.459,233.0,256.0,256,960,888,0.925,0.52,1.0,0.6,0
+qwen3,True,D,bfcl_multiple,main study (Qwen3-8B vocab),2000,1131,0.5655,256.0,256.0,256,1171,1105,0.9436379163108455,0.4145,1.0,0.51,0
+qwen3,True,F1,synthetic,main study (Qwen3-8B vocab),2000,92,0.046,155.0,542.0,1024,98,55,0.5612244897959183,0.951,1.0,0.957,0
+qwen3,True,F1,bfcl_simple,main study (Qwen3-8B vocab),2000,144,0.072,233.0,861.1000000000001,1024,226,100,0.4424778761061947,0.887,1.0,0.9325,0
+qwen3,True,F1,bfcl_multiple,main study (Qwen3-8B vocab),2000,146,0.073,283.0,859.0,1024,250,114,0.456,0.875,1.0,0.9305,0
+qwen3,True,F2,synthetic,main study (Qwen3-8B vocab),2000,0,0.0,18.0,30.0,172,7,0,0.0,0.9965,0.0,0.0,0
+qwen3,True,F2,bfcl_simple,main study (Qwen3-8B vocab),2000,0,0.0,26.0,41.0,245,112,0,0.0,0.944,0.0,0.0,0
+qwen3,True,F2,bfcl_multiple,main study (Qwen3-8B vocab),2000,0,0.0,27.0,42.0,240,103,0,0.0,0.9485,0.0,0.0,0
+qwen3,True,D_RERUN,synthetic,main study (Qwen3-8B vocab),2000,382,0.191,156.0,256.0,256,395,363,0.9189873417721519,0.8025,1.0,0.8275,0
+qwen3,True,D_RERUN,bfcl_simple,main study (Qwen3-8B vocab),2000,955,0.4775,246.0,256.0,256,997,924,0.9267803410230692,0.5015000000000001,1.0,0.583,0
+qwen3,True,D_RERUN,bfcl_multiple,main study (Qwen3-8B vocab),2000,1153,0.5765,256.0,256.0,256,1188,1124,0.9461279461279462,0.406,1.0,0.4965,0
+granite32 (thinking off),False,D,synthetic,main study (granite-3.2-8b vocab),2000,8,0.004,19.0,33.0,256,181,8,0.04419889502762431,0.9095,0.0,0.0,0
+granite32 (thinking ON),True,think256,synthetic,"exploratory granite thinking arm, 3 trials (granite-3.2-8b vocab)",600,0,0.0,81.0,110.10000000000002,243,78,0,0.0,0.87,0.0,0.0,0
+granite32 (thinking off),False,D,bfcl_simple,main study (granite-3.2-8b vocab),2000,11,0.0055,29.0,49.0,256,187,11,0.058823529411764705,0.9065,0.0,0.0,0
+granite32 (thinking ON),True,think256,bfcl_simple,"exploratory granite thinking arm, 3 trials (granite-3.2-8b vocab)",600,6,0.01,103.0,151.0,256,67,6,0.08955223880597014,0.8883333333333333,0.0,0.0,0
+granite32 (thinking off),False,D,bfcl_multiple,main study (granite-3.2-8b vocab),2000,1,0.0005,28.5,51.0,256,161,1,0.006211180124223602,0.9195,0.0,0.0,0
+granite32 (thinking ON),True,think256,bfcl_multiple,"exploratory granite thinking arm, 3 trials (granite-3.2-8b vocab)",600,2,0.0033333333333333335,104.0,150.0,256,62,2,0.03225806451612903,0.8966666666666667,0.0,0.0,0
