@@ -44,14 +44,17 @@ REPO = Path("/kaggle/working/repo")
 if REPO.exists():
     shutil.rmtree(REPO)
 src = None
-for root in glob.glob("/kaggle/input/*"):
-    if (Path(root) / "upgradecanary").is_dir():
-        src = Path(root)
-    for z in glob.glob(root + "/**/fullprec_repo.zip", recursive=True):
-        with zipfile.ZipFile(z) as zf:
-            zf.extractall(REPO)
-        src = REPO
+for z in glob.glob("/kaggle/input/**/fullprec_repo.zip", recursive=True):
+    with zipfile.ZipFile(z) as zf:
+        zf.extractall(REPO)
+    src = REPO
+if src is None:   # Kaggle may have unpacked the zip already; the mount can be nested (/kaggle/input/datasets/<owner>/<name>/)
+    for d in glob.glob("/kaggle/input/**/upgradecanary", recursive=True):
+        if (Path(d).parent / "FILES.sha256").is_file():
+            src = Path(d).parent
+            break
 if src is None:
+    print("contents of /kaggle/input:", sorted(glob.glob("/kaggle/input/*") + glob.glob("/kaggle/input/*/*"))[:20])
     raise SystemExit("the code dataset is not attached (Add Input -> your private dataset made from fullprec_repo.zip)")
 if src != REPO:
     shutil.copytree(src, REPO)
